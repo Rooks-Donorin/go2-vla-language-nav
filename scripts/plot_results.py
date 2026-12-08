@@ -290,9 +290,9 @@ def plot_architecture():
   box(2.2, 0.4, 1.9, 0.9, 'CLIP text encoder\n(frozen, 63 M)', S.ORANGE)
   box(4.6, 1.2, 1.7, 0.9, 'Grounding map\npatch . text sim\n+ FiLM(text)',
       S.AQUA)
-  box(6.7, 1.0, 1.5, 1.3, 'Transformer\n3 layers, d=192\n[ACT] CLS TXT\n'
+  box(6.7, 1.0, 1.5, 1.3, 'Transformer\n2 layers, d=128\n[ACT] CLS TXT\n'
       '+ 49 patches', S.VIOLET)
-  box(8.6, 1.0, 1.3, 1.3, 'Action chunk\n4 x (vx, vy, wz)\n-> Move()',
+  box(8.6, 1.0, 1.3, 1.3, 'Mode: search /\napproach / stop\n+ 4-step chunk\n(vx, vy, wz)\n-> Move()',
       S.GREEN)
   arrow(1.7, 2.45, 2.2, 2.45)
   arrow(1.7, 0.85, 2.2, 0.85)
@@ -300,7 +300,7 @@ def plot_architecture():
   arrow(4.1, 0.85, 4.6, 1.5)
   arrow(6.3, 1.65, 6.7, 1.65)
   arrow(8.2, 1.65, 8.6, 1.65)
-  ax.text(7.45, 0.55, 'trainable, 1.3 M params', ha='center', fontsize=8,
+  ax.text(7.45, 0.55, 'trainable, 0.77 M params', ha='center', fontsize=8,
           color=S.TEXT2)
   save(fig, 'architecture.png')
 

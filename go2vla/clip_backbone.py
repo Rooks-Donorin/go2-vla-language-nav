@@ -42,7 +42,7 @@ def weights_path(path=None):
   if not p.exists():
     p.parent.mkdir(parents=True, exist_ok=True)
     print(f'Downloading OpenCLIP weights (~600 MB) to {p} ...')
-    tmp = p.with_suffix('.part')
+    tmp = p.with_suffix(f'.{os.getpid()}.part')
     urllib.request.urlretrieve(WEIGHTS_URL, tmp)
     tmp.rename(p)
   return p

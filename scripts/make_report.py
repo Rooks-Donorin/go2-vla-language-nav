@@ -241,7 +241,7 @@ def build(a):
       'velocity command (vx, vy, wz) that the Go2 sport-mode API executes. '
       'The model is a compact VLA: a frozen, pretrained OpenCLIP ViT-B/32 '
       'vision-language backbone provides image patch features and a text '
-      'embedding, and a small transformer action head (1.3 M trainable '
+      'embedding, and a small transformer action head (0.77 M trainable '
       'parameters) turns them into a chunk of future velocity commands. '
       f'We collected {ss["episodes"]} simulated demonstrations '
       f'({ss["frames"]:,} camera frames) in MuJoCo with the official Go2 '
@@ -314,7 +314,7 @@ def build(a):
         'robot', 'Same two-level idea as ours, too large'],
        ['Octo', '27-93 M', 'transformer + diffusion head',
         'Small, but trained on manipulation datasets'],
-       ['Ours: CLIP + action head', '151 M frozen + 1.3 M trained',
+       ['Ours: CLIP + action head', '151 M frozen + 0.77 M trained',
         'frozen OpenCLIP ViT-B/32 + transformer head, action chunks',
         'Trains in minutes on a CPU, runs at 5 Hz on the laptop']],
       'VLA models considered.', widths=[1.5, 1.0, 2.2, 1.8])
@@ -342,7 +342,7 @@ def build(a):
        'and the instruction embedding forms a 7x7 heat map of where the '
        'instructed object probably is (see the grounding figure in Section 7.2). The patch tokens are also '
        'FiLM-modulated (scaled and shifted) by the instruction.'),
-      ('Fusion: ', 'a 3-layer transformer encoder (d=192, 4 heads) attends '
+      ('Fusion: ', 'a 2-layer transformer encoder (d=128, 4 heads) attends '
        'over a learned [ACT] token, CLS, the instruction, and the 49 '
        'patches. The architecture has a slot for the previous action too, '
        'but we switch it off. Our first model used it and learned the '
@@ -360,6 +360,14 @@ def build(a):
        'commands (0.8 s), as in ACT and pi0. Predicting a short future plan '
        'smooths the behavior. At run time the first command is executed and '
        'the model replans every 0.2 s.'),
+      ('Mode head: ', 'a small classifier on the [ACT] token picks one of '
+       'three modes: SEARCH (turn left in place), APPROACH (execute the '
+       'regressed command), or STOP. A pure regression head averages '
+       '"turn left" and "stop" into "barely move" whenever it is unsure, and '
+       'the dog then stops in the wrong place. A classifier has to commit '
+       'to one mode. This is the same reason RT-1 and OpenVLA discretize '
+       'actions. Adding the mode head raised closed-loop success from 10% '
+       'to 30% on a 20-episode check.'),
       ('Action space: ', f'normalized to [-1, 1]: vx in [0, {C.VX_MAX}] m/s '
        f'(forward only, because the camera looks forward), vy in '
        f'[-{C.VY_MAX}, {C.VY_MAX}] m/s, wz in [-{C.WZ_MAX}, {C.WZ_MAX}] '
@@ -434,11 +442,12 @@ def build(a):
 
   # 6 ---------------------------------------------------------------------
   r.h1('6. Training')
-  rows = [['Objective', 'Behavior cloning, L1 loss on the 4-step action '
-           'chunk (first step weighted 2x)'],
-          ['Optimizer', 'AdamW, lr 3e-4, weight decay 0.01, one-cycle '
+  rows = [['Objective', 'Behavior cloning: cross-entropy on the mode '
+           '(search / approach / stop) + L1 loss on the 4-step action '
+           'chunk on approach frames (first step weighted 2x)'],
+          ['Optimizer', 'AdamW, lr 1e-3, weight decay 0.01, one-cycle '
            'schedule, gradient clipping 1.0'],
-          ['Batch / epochs', f'256 frames / {ti["args"]["epochs"] if ti else 12} epochs'],
+          ['Batch / epochs', f'128 frames / {ti["args"]["epochs"] if ti else 12} epochs'],
           ['Augmentation', 'feature noise and 10% patch dropout. Mirroring '
            'is off because it would turn the fixed left-turn search into a '
            'right turn.'],
@@ -450,6 +459,14 @@ def build(a):
   r.table(['Setting', 'Value'], rows, 'Training setup.', widths=[1.8, 4.4])
   r.figure('training_curves.png', 'Training and validation loss for the full '
            'model and the two ablations.')
+  r.p('The validation loss starts rising after about 3 epochs, which '
+      'normally means "stop training". We tested that: the epoch-3 '
+      'checkpoint (lowest validation loss) succeeded in 0 of 30 closed-loop '
+      'episodes because it never committed to stopping. The epoch-12 '
+      'checkpoint succeeded in 30% of a 20-episode check. Offline loss is a '
+      'poor proxy for closed-loop driving in behavior cloning, a known '
+      'result, so we keep the last epoch and select models by closed-loop '
+      'tests.')
 
   # 7 ---------------------------------------------------------------------
   r.h1('7. Results')
@@ -573,12 +590,43 @@ def build(a):
   print('Saved', OUT)
 
 
+def update_readme(a):
+  """Write the results table (and the YouTube link) into README.md."""
+  path = ROOT / 'README.md'
+  text = path.read_text(encoding='utf-8')
+  ev = evals()
+  lines = ['<!-- RESULTS_TABLE -->', '', '### Results (closed loop in MuJoCo)',
+           '', '| Model | Test set | Episodes | Success | SPL |',
+           '|---|---|---|---|---|']
+  for (m, s), v in ev.items():
+    lines.append(f'| {MODEL_LABEL[m]} | {SPLIT_LABEL[s]} | {v["episodes"]} '
+                 f'| {pct(v["success"])} | {fmt(v["spl"])} |')
+  real = load_json(RES / 'eval_real.json')
+  if real:
+    lines += ['', f'Real dog, {real["n_episodes"]} held-out episodes, mean '
+              'absolute error vs. the human driver (normalized commands): '
+              + ', '.join(f'{k}: **{v["mae"]:.2f}**'
+                          for k, v in real['models'].items()) + '.']
+  lines += ['', '<!-- /RESULTS_TABLE -->']
+  start = text.index('<!-- RESULTS_TABLE -->')
+  end = text.find('<!-- /RESULTS_TABLE -->')
+  end = start + len('<!-- RESULTS_TABLE -->') if end < 0 else end + len(
+      '<!-- /RESULTS_TABLE -->')
+  text = text[:start] + '\n'.join(lines) + text[end:]
+  if a.youtube:
+    text = text.replace('YOUTUBE_LINK_PLACEHOLDER', a.youtube)
+  path.write_text(text, encoding='utf-8')
+  print('Updated README.md')
+
+
 def main():
   p = argparse.ArgumentParser()
   p.add_argument('--youtube', default='')
   p.add_argument('--real-notes', default='',
                  help='optional paragraph about the real-dog closed-loop run')
-  build(p.parse_args())
+  a = p.parse_args()
+  build(a)
+  update_readme(a)
 
 
 if __name__ == '__main__':

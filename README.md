@@ -10,6 +10,18 @@ ENG 6010 AI in Robotics, Final Exam, **Question 2 (Dog VLA Model Training)**.
 
 <!-- RESULTS_TABLE -->
 
+### Results (closed loop in MuJoCo)
+
+| Model | Test set | Episodes | Success | SPL |
+|---|---|---|---|---|
+| VLA (full model) | New rooms, seen targets/phrasings | 60 | 22% | 0.21 |
+| VLA (full model) | Held-out target objects | 30 | 17% | 0.14 |
+| VLA (full model) | Unseen sentence phrasings | 30 | 13% | 0.12 |
+
+Real dog, 5 held-out episodes, mean absolute error vs. the human driver (normalized commands): Sim only (zero-shot): **0.50**, Sim + real fine-tune: **0.36**.
+
+<!-- /RESULTS_TABLE -->
+
 ## 1. The task
 
 The class example used a VLA for navigation. We made the goal something a
@@ -34,10 +46,10 @@ demonstrations.
 | Vision | OpenCLIP **ViT-B/32** (LAION-400M): CLS + 7x7 patch tokens in CLIP space | frozen (88 M) |
 | Language | OpenCLIP text encoder: instruction embedding | frozen (63 M) |
 | Grounding | patch-instruction cosine similarity map (7x7) + FiLM on the patches | yes |
-| Fusion | 3-layer transformer (d=192) over [ACT], CLS, TEXT, 49 patches (the previous-action input is off to avoid the copycat problem) | yes |
-| Action | **action chunk**: the next 4 commands (vx, vy, wz) in [-1, 1], tanh | yes |
+| Fusion | 2-layer transformer (d=128) over [ACT], CLS, TEXT, 49 patches (the previous-action input is off to avoid the copycat problem) | yes |
+| Action | **mode head** (search / approach / stop, cross-entropy) + **action chunk**: the next 4 commands (vx, vy, wz) in [-1, 1] | yes |
 
-About 1.3 M trainable parameters. Because CLIP is frozen, its features are
+About 0.77 M trainable parameters. Because CLIP is frozen, its features are
 computed once (`scripts/embed.py`), and the head trains in minutes on a CPU.
 Like NaVILA it is **two-level**: the VLA chooses the velocity, and Unitree's
 controller moves the legs, which is exactly how `Move()` works on the real dog.
@@ -108,12 +120,13 @@ pip install -r requirements.txt
 export MUJOCO_GL=egl            # Linux headless (or osmesa); Windows needs nothing
 python scripts/collect_sim_data.py --episodes 320 --workers 4      # ~15 min
 python scripts/embed.py --data data/sim                             # ~6 min, downloads CLIP once (600 MB)
-python scripts/train.py --name vla_main --epochs 12                 # ~9 min
-python scripts/train.py --name ablation_no_text --no-text --epochs 8
-python scripts/train.py --name ablation_cls_only --no-patches --epochs 8
+python scripts/train.py --name vla_main --d 128 --layers 2 --batch 128 --epochs 12 --lr 1e-3     # ~5 min
+python scripts/train.py --name ablation_no_text --no-text --d 128 --layers 2 --batch 128 --epochs 12 --lr 1e-3
+python scripts/train.py --name ablation_cls_only --no-patches --d 128 --layers 2 --batch 128 --epochs 12 --lr 1e-3
 for s in seen heldout template; do python scripts/evaluate_sim.py --ckpt runs/vla_main/model.pt --split $s; done
 python scripts/grounding_examples.py
 python scripts/make_sim_video.py --split mixed --episodes 6
+python scripts/make_real_video.py --max-episodes 6
 python scripts/plot_results.py
 python scripts/make_report.py --youtube https://youtu.be/XXXX
 ```
@@ -148,7 +161,8 @@ the dog's measured speed (or pass `--offset`).
 
 ```bash
 python scripts/embed.py --data data/real/episodes
-python scripts/train.py --name vla_real_ft --init runs/vla_main/model.pt --real cache/real.npz --epochs 6 --lr 1e-4
+python real_dog/relabel_real.py data/real/episodes/session_*   # only for sessions recorded with --velocity-frame odom
+python scripts/train.py --name vla_real_ft --init runs/vla_main/model.pt --real cache/real.npz --batch 128 --epochs 4 --lr 3e-4
 python scripts/eval_real.py --models "Sim only (zero-shot)=runs/vla_main/model.pt" "Sim + real fine-tune=runs/vla_real_ft/model.pt"
 ```
 

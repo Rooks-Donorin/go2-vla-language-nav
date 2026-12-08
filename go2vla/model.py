@@ -8,12 +8,14 @@
     2. Tokens: 49 patch tokens (+ their similarity + 2D position),
        FiLM-modulated by the instruction, plus CLS, TEXT, PREV-ACTION and a
        learned [ACT] token.
-    3. A 3-layer transformer encoder mixes them.
+    3. A small transformer encoder mixes them (we use 2 layers, d=128).
     4. The [ACT] token is decoded into an action chunk: the next CHUNK=4
        normalized velocity commands (vx, vy, wz), tanh-squashed to [-1, 1].
        (Action chunking as in ACT / pi0; we execute the first action.)
 
-~1.3 M trainable parameters; CLIP's 151 M parameters stay frozen.
+~0.77 M trainable parameters (d=128, 2 layers); CLIP's 151 M parameters
+stay frozen. A discrete mode head (search / approach / stop) decides when
+to override the regressed command; see decide().
 
 Ablation switches (for the report):
     use_text=False     the instruction is replaced by zeros  (no "L")

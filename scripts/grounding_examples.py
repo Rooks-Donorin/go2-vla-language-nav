@@ -17,11 +17,11 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / 'scripts'))
 
+from go2vla.clip_backbone import ClipBackbone  # noqa: E402,I100
 import mujoco  # noqa: E402
 import numpy as np  # noqa: E402
 
 from evaluate_sim import VLAPolicy  # noqa: E402
-from go2vla.clip_backbone import ClipBackbone  # noqa: E402
 from go2vla.env import Go2LangNavEnv  # noqa: E402
 
 
