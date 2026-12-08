@@ -74,7 +74,7 @@ def main():
       with torch.no_grad():
         chunk, _ = head(torch.from_numpy(cls), torch.from_numpy(patches),
                         text, torch.from_numpy(prev[None]))
-      act = chunk[0, 0].numpy()
+      act = M.decide(chunk, head.mode_logits)[0][0]
       cmd = C.action_to_command(act) * a.speed_scale
       frames.append(img)
       acts.append(act)

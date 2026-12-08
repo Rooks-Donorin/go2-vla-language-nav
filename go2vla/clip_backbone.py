@@ -20,6 +20,7 @@ import os
 import pathlib
 import urllib.request
 
+import open_clip  # noqa: F401  (import before mujoco: avoids an OSMesa crash)
 import numpy as np
 import torch
 from PIL import Image
@@ -50,7 +51,6 @@ def weights_path(path=None):
 class ClipBackbone:
 
   def __init__(self, weights=None, device='cpu'):
-    import open_clip
     self.device = device
     self.model, _, _ = open_clip.create_model_and_transforms(
         ARCH, pretrained=str(weights_path(weights)))

@@ -18,8 +18,10 @@
 Ablation switches (for the report):
     use_text=False     the instruction is replaced by zeros  (no "L")
     use_patches=False  only the CLS vector is used (no spatial grounding)
+    use_prev=True      also feed the previous action (off: copycat problem)
 """
 
+import numpy as np
 import torch
 import torch.nn as nn
 
@@ -29,10 +31,12 @@ from . import constants as C
 class VLAHead(nn.Module):
 
   def __init__(self, d=192, layers=3, heads=4, dropout=0.1, use_text=True,
-               use_patches=True, n_patches=49, emb=512):
+               use_patches=True, use_prev=False, n_patches=49, emb=512):
     super().__init__()
     self.cfg = dict(d=d, layers=layers, heads=heads, dropout=dropout,
-                    use_text=use_text, use_patches=use_patches)
+                    use_text=use_text, use_patches=use_patches,
+                    use_prev=use_prev)
+    self.use_prev = use_prev
     self.use_text, self.use_patches = use_text, use_patches
     self.patch_in = nn.Linear(emb + 1, d)
     self.pos = nn.Parameter(torch.zeros(1, n_patches, d))
@@ -50,6 +54,12 @@ class VLAHead(nn.Module):
     self.encoder = nn.TransformerEncoder(layer, layers)
     self.out = nn.Sequential(nn.LayerNorm(d), nn.Linear(d, d), nn.GELU(),
                              nn.Linear(d, C.CHUNK * C.ACTION_DIM))
+    # Discrete mode head: SEARCH (turn left in place), APPROACH (use the
+    # regressed command) or STOP. Regression alone averages "turn" and
+    # "stop" into "barely move" when it is unsure; a classifier picks one.
+    self.mode = nn.Sequential(nn.LayerNorm(d), nn.Linear(d, d), nn.GELU(),
+                              nn.Linear(d, 3))
+    self.mode_logits = None
 
   def forward(self, cls, patches, text, prev_action):
     """cls (B,512), patches (B,49,512), text (B,512), prev_action (B,3)
@@ -57,6 +67,11 @@ class VLAHead(nn.Module):
     cls, patches, text = cls.float(), patches.float(), text.float()
     if not self.use_text:
       text = torch.zeros_like(text)
+    if not self.use_prev:
+      # Off by default: with the previous action as input, behavior cloning
+      # learns the "copycat" shortcut (repeat the last action, e.g. keep
+      # standing still at the start) instead of looking at the image.
+      prev_action = torch.zeros_like(prev_action)
     sim = torch.einsum('bpe,be->bp', patches, text) * self.logit_scale
     tokens = [self.act_token.expand(len(cls), -1, -1) + self.type_emb[:, :1],
               self.cls_in(cls)[:, None] + self.type_emb[:, 1:2],
@@ -69,7 +84,34 @@ class VLAHead(nn.Module):
       tokens.append(p)
     x = self.encoder(torch.cat(tokens, 1))
     a = torch.tanh(self.out(x[:, 0]))
+    self.mode_logits = self.mode(x[:, 0])
     return a.view(-1, C.CHUNK, C.ACTION_DIM), sim
+
+
+SEARCH, APPROACH, STOP = 0, 1, 2
+SEARCH_ACTION = C.command_to_action([0.0, 0.0, C.WZ_MAX])
+STOP_ACTION = C.command_to_action([0.0, 0.0, 0.0])
+
+
+def action_modes(action):
+  """Mode labels from normalized actions (N, 3)."""
+  cmd = C.action_to_command(action)
+  stop = (cmd[:, 0] < 0.05) & (abs(cmd[:, 1]) < 0.05) & (abs(cmd[:, 2]) < 0.1)
+  search = (cmd[:, 0] < 0.05) & (abs(cmd[:, 1]) < 0.05) & (
+      cmd[:, 2] > 0.95 * C.WZ_MAX)
+  mode = np.full(len(action), APPROACH)
+  mode[search] = SEARCH
+  mode[stop] = STOP
+  return mode
+
+
+def decide(chunk, mode_logits):
+  """Combine the heads into the action to execute: (B, 3) numpy."""
+  act = chunk[:, 0].detach().numpy().copy()
+  mode = mode_logits.argmax(-1).numpy()
+  act[mode == SEARCH] = SEARCH_ACTION
+  act[mode == STOP] = STOP_ACTION
+  return act, mode
 
 
 def save(model, path, extra=None):

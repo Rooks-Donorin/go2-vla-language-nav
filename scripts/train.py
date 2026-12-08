@@ -7,10 +7,10 @@
   python scripts/train.py --name vla_real_ft --init runs/vla_main/model.pt \
       --real cache/real.npz --epochs 15 --lr 1e-4
 
-Loss: L1 between the predicted 4-step action chunk and the demonstrated
-actions (first step weighted x2). Augmentation in feature space: horizontal
-mirroring (flip the 7x7 patch grid left-right and negate vy and wz), feature
-noise, and patch dropout. 10% of episodes are held out for validation.
+Loss: cross-entropy on the discrete mode (search / approach / stop) plus
+L1 between the predicted 4-step action chunk and the demonstrated actions
+on approach frames (first step weighted x2). Augmentation in feature space: feature noise and
+patch dropout (optional mirroring with --mirror). 10% of episodes are held out for validation.
 Outputs runs/<name>/model.pt and runs/<name>/metrics.json.
 """
 
@@ -53,9 +53,12 @@ class Data:
       last[w] = w[-1]
     idx = np.minimum(idx, last[:, None])
     self.chunk = torch.from_numpy(act[idx])
+    self.mode = torch.from_numpy(M.action_modes(act))
     self.source = source
     self.instruction = z['instruction']
     self.n_eps = len(self.text)
+    self.prev_dropout = 0.0
+    self.mirror = 0.0
 
   def split(self, val_every=10):
     val = (self.ep % val_every) == 0
@@ -66,8 +69,9 @@ class Data:
     cls, patches = self.cls[idx].float(), self.patches[idx].float()
     text = self.text[torch.as_tensor(self.ep[idx.numpy()])]
     prev, chunk = self.prev[idx].clone(), self.chunk[idx].clone()
+    mode = self.mode[idx]
     if augment:
-      flip = torch.from_numpy(rng.random(len(idx)) < 0.5)
+      flip = torch.from_numpy(rng.random(len(idx)) < self.mirror)
       if flip.any():
         patches[flip] = patches[flip][:, MIRROR_IDX]
         chunk[flip, :, 1:] *= -1
@@ -77,13 +81,27 @@ class Data:
       keep = (torch.rand(patches.shape[:2]) > 0.1).float()[..., None]
       patches = patches * keep
       prev = prev + 0.05 * torch.randn_like(prev)
-    return cls, patches, text, prev, chunk
+      # Previous-action dropout: stops the "copycat" shortcut of repeating
+      # the last action instead of looking at the image.
+      drop = torch.from_numpy(rng.random(len(idx)) < self.prev_dropout)
+      prev[drop] = 0.0
+    return cls, patches, text, prev, chunk, mode
 
 
-def l1_loss(pred, target):
+def l1_loss(pred, target, mask=None):
   w = torch.ones(C.CHUNK)
   w[0] = 2.0
-  return ((pred - target).abs().mean(-1) * w).sum(-1).mean() / w.sum()
+  per = ((pred - target).abs().mean(-1) * w).sum(-1) / w.sum()
+  if mask is None:
+    return per.mean()
+  return (per * mask).sum() / mask.sum().clamp(min=1)
+
+
+def total_loss(model, pred, chunk, mode):
+  """Regression on APPROACH frames + cross-entropy on the mode."""
+  reg = l1_loss(pred, chunk, (mode == M.APPROACH).float())
+  ce = torch.nn.functional.cross_entropy(model.mode_logits, mode)
+  return reg + 0.5 * ce, reg, ce
 
 
 def evaluate(model, data, idx, bs=1024):
@@ -91,10 +109,11 @@ def evaluate(model, data, idx, bs=1024):
   losses, first = [], []
   with torch.no_grad():
     for i in range(0, len(idx), bs):
-      cls, patches, text, prev, chunk = data.batch(idx[i:i + bs])
+      cls, patches, text, prev, chunk, mode = data.batch(idx[i:i + bs])
       pred, _ = model(cls, patches, text, prev)
-      losses.append(float(l1_loss(pred, chunk)) * len(chunk))
-      first.append((pred[:, 0] - chunk[:, 0]).abs().sum(0).numpy())
+      losses.append(float(total_loss(model, pred, chunk, mode)[0]) * len(chunk))
+      act, _ = M.decide(pred, model.mode_logits)
+      first.append(np.abs(act - chunk[:, 0].numpy()).sum(0))
   n = len(idx)
   return sum(losses) / n, (np.sum(first, 0) / n).tolist()
 
@@ -112,6 +131,18 @@ def main():
   p.add_argument('--epochs', type=int, default=30)
   p.add_argument('--batch', type=int, default=256)
   p.add_argument('--lr', type=float, default=3e-4)
+  p.add_argument('--prev-dropout', type=float, default=0.3)
+  p.add_argument('--use-prev', action='store_true')
+  p.add_argument('--d', type=int, default=192)
+  p.add_argument('--dropout', type=float, default=0.1)
+  p.add_argument('--select', choices=['last', 'best'], default='last',
+                 help='save the last epoch, or the best validation loss. '
+                 'We use last: in our runs the lowest validation loss did '
+                 'NOT give the best closed-loop driving (0% vs 30%).')
+  p.add_argument('--layers', type=int, default=3)
+  p.add_argument('--mirror', type=float, default=0.0,
+                 help='mirror augmentation probability (off: the expert '
+                 'always searches to the left, which mirroring would break)')
   p.add_argument('--seed', type=int, default=0)
   p.add_argument('--threads', type=int, default=0)
   a = p.parse_args()
@@ -126,11 +157,16 @@ def main():
   if a.real:
     sets.append(Data(a.real, 'real'))
   splits = [d.split(10 if d.source == 'sim' else 5) for d in sets]
+  for d in sets:
+    d.prev_dropout = a.prev_dropout
+    d.mirror = a.mirror
   if a.init:
     model, _ = M.load(a.init)
     model.train()
   else:
-    model = M.VLAHead(use_text=not a.no_text, use_patches=not a.no_patches)
+    model = M.VLAHead(d=a.d, layers=a.layers, dropout=a.dropout,
+                      use_text=not a.no_text,
+                      use_patches=not a.no_patches, use_prev=a.use_prev)
   n_params = sum(p.numel() for p in model.parameters())
   print(f'{a.name}: {n_params / 1e6:.2f} M trainable parameters; '
         + ', '.join(f'{d.source}: {len(s[0])} train / {len(s[1])} val frames'
@@ -145,6 +181,7 @@ def main():
     hist['val_loss'][d.source] = []
     hist['val_first'][d.source] = []
   t0, step = time.time(), 0
+  best = float('inf')
   for epoch in range(a.epochs):
     model.train()
     perm = rng.permutation(splits[0][0])
@@ -157,9 +194,9 @@ def main():
         batches = [sets[0].batch(idx[:a.batch - n_real], True, rng),
                    sets[1].batch(ridx, True, rng)]
       parts = list(zip(*batches))
-      cls, patches, text, prev, chunk = [torch.cat(x) for x in parts]
+      cls, patches, text, prev, chunk, mode = [torch.cat(x) for x in parts]
       pred, _ = model(cls, patches, text, prev)
-      loss = l1_loss(pred, chunk)
+      loss = total_loss(model, pred, chunk, mode)[0]
       opt.zero_grad()
       loss.backward()
       torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -168,7 +205,7 @@ def main():
       step += 1
       if step % 10 == 0:
         hist['step'].append(step)
-        hist['train_loss'].append(float(loss))
+        hist['train_loss'].append(loss.item())
     hist['epoch'].append(epoch + 1)
     msg = []
     for d, (_, vidx) in zip(sets, splits):
@@ -176,13 +213,20 @@ def main():
       hist['val_loss'][d.source].append(vl)
       hist['val_first'][d.source].append(vf)
       msg.append(f'val[{d.source}] {vl:.4f}')
-    print(f'epoch {epoch + 1:3d}  train {float(loss):.4f}  '
+    # Keep the checkpoint with the best validation loss on the target
+    # domain (real data when fine-tuning, else sim): early stopping.
+    score = hist['val_loss'][sets[-1].source][-1]
+    if a.select == 'last' or score < best:
+      best = score
+      hist['best_epoch'] = epoch + 1
+      M.save(model, out / 'model.pt', extra=dict(name=a.name,
+                                                 epoch=epoch + 1))
+    print(f'epoch {epoch + 1:3d}  train {loss.item():.4f}  '
           + '  '.join(msg) + f'  ({time.time() - t0:.0f}s)', flush=True)
-  M.save(model, out / 'model.pt', extra=dict(name=a.name))
   hist.update(name=a.name, params=n_params, minutes=(time.time() - t0) / 60,
               args=vars(a))
   (out / 'metrics.json').write_text(json.dumps(hist))
-  print(f'Saved {out / "model.pt"}')
+  print(f'Saved {out / "model.pt"} (epoch {hist["best_epoch"]})')
 
 
 if __name__ == '__main__':

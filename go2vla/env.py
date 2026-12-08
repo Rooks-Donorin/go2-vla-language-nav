@@ -171,7 +171,7 @@ class Go2LangNavEnv:
           d.qvel[self.base_qvel[i]] = 0.0
     self.path_length += float(np.linalg.norm(self.position() - p0))
     self.t += 1
-    is_stop = cmd[0] < 0.05 and abs(cmd[1]) < 0.05 and abs(cmd[2]) < 0.1
+    is_stop = cmd[0] < 0.08 and abs(cmd[1]) < 0.06 and abs(cmd[2]) < 0.12
     self.stopped_steps = self.stopped_steps + 1 if is_stop else 0
     self.prev_action = action
     done = self.stopped_steps >= 3 or self.t >= C.EPISODE_STEPS

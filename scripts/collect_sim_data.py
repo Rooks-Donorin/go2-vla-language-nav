@@ -31,13 +31,14 @@ from go2vla.expert import expert_action  # noqa: E402
 
 def run_episode(env, noise):
   obs = env.reset()
-  frames, labels, prevs = [], [], []
+  frames, labels, prevs, tgt = [], [], [], []
   done, stop_frames = False, 0
   while True:
     label = expert_action(env)
     frames.append(obs['image'])
     labels.append(label)
     prevs.append(obs['prev_action'])
+    tgt.append(env.to_body(env.obj_pos[env.target]))
     if done:
       stop_frames += 1
       if stop_frames >= 2:
@@ -46,7 +47,7 @@ def run_episode(env, noise):
     if noise > 0 and not np.allclose(label, [-1, 0, 0]):
       act = np.clip(act + env.rng.normal(0, noise, 3), -1, 1)
     obs, done, info = env.step(act)
-  return frames, labels, prevs, info
+  return frames, labels, prevs, np.array(tgt, np.float32), info
 
 
 def worker(args):
@@ -55,12 +56,12 @@ def worker(args):
   rows = []
   for i in idxs:
     noise = 0.3 if i % 2 else 0.0
-    frames, labels, prevs, info = run_episode(env, noise)
+    frames, labels, prevs, tgt, info = run_episode(env, noise)
     episodes.save_episode(
         out / f'episode_{i:04d}.npz', frames, labels, prevs,
         env.instruction, 'sim', target='_'.join(env.target),
         objects=np.array(['_'.join(o) for o in env.objects]),
-        expert_success=info['success'], noise=noise)
+        expert_success=info['success'], noise=noise, target_body=tgt)
     rows.append(dict(episode=i, instruction=env.instruction,
                      target='_'.join(env.target), steps=len(frames),
                      objects=['_'.join(o) for o in env.objects],

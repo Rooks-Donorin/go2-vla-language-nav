@@ -62,7 +62,8 @@ class VLAPolicy:
       chunk, sim = self.head(torch.from_numpy(cls), torch.from_numpy(patches),
                              self.text(instructions),
                              torch.from_numpy(np.stack(prev)))
-    return chunk[:, 0].numpy(), sim.numpy()
+    act, _ = M.decide(chunk, self.head.mode_logits)
+    return act, sim.numpy()
 
 
 def run(policy, split, episodes, n_par=8, seed=12345, keep_traj=12):

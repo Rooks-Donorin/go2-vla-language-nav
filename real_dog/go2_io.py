@@ -29,7 +29,7 @@ def init_dds(iface):
 
 class StateListener:
 
-  def __init__(self, velocity_frame='odom'):
+  def __init__(self, velocity_frame='body'):
     from unitree_sdk2py.core.channel import ChannelSubscriber
     from unitree_sdk2py.idl.unitree_go.msg.dds_ import (
         SportModeState_, WirelessController_)

@@ -114,7 +114,7 @@ def save_episode(ep, path, instruction, has_camera):
                  t_wall=np.asarray(ep['t']), vel=vel,
                  pos=np.asarray(ep['pos']), yaw=np.asarray(ep['yaw']),
                  stick=np.asarray(ep['stick']), has_camera=has_camera,
-                 n_steps=n)
+                 n_steps=n, velocity_fixed=True)
   return n
 
 
@@ -123,7 +123,8 @@ def main():
   p.add_argument('--iface', default='', help='adapter name, e.g. Ethernet')
   p.add_argument('--out', default=str(ROOT / 'data' / 'real' / 'episodes'))
   p.add_argument('--velocity-frame', choices=['odom', 'body'],
-                 default='odom', help='frame of SportModeState.velocity')
+                 default='body', help='frame of SportModeState.velocity '
+                 '(body on our Go2, verified against odometry)')
   p.add_argument('--no-camera', action='store_true',
                  help='skip the Go2 camera (phone-video fallback)')
   p.add_argument('--check', action='store_true')
@@ -170,8 +171,9 @@ def main():
       Image.fromarray(camera.get()).save(out)
       fps = camera.frames / max(1e-6, time.time() - t0)
       print(f'Saved {out} (camera ~{fps:.1f} fps, {camera.errors} errors)')
-    print('Check done. Push the right stick forward: vel(body) x should be '
-          'positive. If it is not, rerun with --velocity-frame body.')
+    print('Check done. Turn the dog to face a different direction and push '
+          'the stick forward: vel(body) x must be positive in EVERY heading. '
+          'If not, rerun with --velocity-frame odom.')
     return
 
   session = time.strftime('session_%Y%m%d_%H%M%S')

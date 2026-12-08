@@ -59,7 +59,7 @@ MODEL_IMG = 224
 # ---------------------------------------------------------------------------
 ARENA_HALF = 3.5                 # 7 m x 7 m room
 BASE_HEIGHT = 0.30
-SUCCESS_RADIUS = 0.75            # stop within this distance of the target
+SUCCESS_RADIUS = 1.0             # stop within 1 m of the target (Habitat ObjectNav uses 1.0 m)
 STOP_RADIUS = 0.60               # the expert stops here (object centre)
 COLORS = {
     'red': (0.85, 0.12, 0.12),

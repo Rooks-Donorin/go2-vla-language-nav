@@ -1,0 +1,4335 @@
+[
+ {
+  "episode": 0,
+  "instruction": "find the yellow ball",
+  "target": "yellow_ball",
+  "steps": 73,
+  "objects": [
+   "yellow_ball",
+   "blue_ball",
+   "blue_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 1,
+  "instruction": "move toward the green box",
+  "target": "green_box",
+  "steps": 37,
+  "objects": [
+   "green_box",
+   "red_box",
+   "blue_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 2,
+  "instruction": "find the green ball",
+  "target": "green_ball",
+  "steps": 30,
+  "objects": [
+   "green_ball",
+   "green_cylinder",
+   "blue_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 3,
+  "instruction": "head over to the blue one",
+  "target": "blue_box",
+  "steps": 40,
+  "objects": [
+   "blue_box",
+   "green_box",
+   "red_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 4,
+  "instruction": "go to the yellow ball",
+  "target": "yellow_ball",
+  "steps": 56,
+  "objects": [
+   "yellow_ball",
+   "red_ball",
+   "yellow_cylinder",
+   "red_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 5,
+  "instruction": "walk to the blue cylinder",
+  "target": "blue_cylinder",
+  "steps": 35,
+  "objects": [
+   "blue_cylinder",
+   "green_box",
+   "yellow_cylinder",
+   "blue_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 6,
+  "instruction": "navigate to the red ball",
+  "target": "red_ball",
+  "steps": 44,
+  "objects": [
+   "red_ball",
+   "red_cylinder",
+   "green_ball",
+   "yellow_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 7,
+  "instruction": "head over to the green cylinder",
+  "target": "green_cylinder",
+  "steps": 68,
+  "objects": [
+   "green_cylinder",
+   "blue_cylinder",
+   "green_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 8,
+  "instruction": "move toward the yellow box",
+  "target": "yellow_box",
+  "steps": 47,
+  "objects": [
+   "yellow_box",
+   "blue_box",
+   "red_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 9,
+  "instruction": "go to the green ball",
+  "target": "green_ball",
+  "steps": 43,
+  "objects": [
+   "green_ball",
+   "red_box",
+   "blue_ball",
+   "green_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 10,
+  "instruction": "head over to the red ball",
+  "target": "red_ball",
+  "steps": 20,
+  "objects": [
+   "red_ball",
+   "green_box",
+   "yellow_ball",
+   "red_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 11,
+  "instruction": "head over to the yellow ball",
+  "target": "yellow_ball",
+  "steps": 74,
+  "objects": [
+   "yellow_ball",
+   "yellow_box",
+   "blue_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 12,
+  "instruction": "go to the yellow box",
+  "target": "yellow_box",
+  "steps": 27,
+  "objects": [
+   "yellow_box",
+   "blue_box",
+   "green_cylinder",
+   "yellow_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 13,
+  "instruction": "find the green cylinder",
+  "target": "green_cylinder",
+  "steps": 60,
+  "objects": [
+   "green_cylinder",
+   "blue_box",
+   "yellow_cylinder",
+   "green_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 14,
+  "instruction": "move toward the yellow ball",
+  "target": "yellow_ball",
+  "steps": 32,
+  "objects": [
+   "yellow_ball",
+   "green_ball",
+   "blue_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 15,
+  "instruction": "head over to the yellow box",
+  "target": "yellow_box",
+  "steps": 67,
+  "objects": [
+   "yellow_box",
+   "yellow_cylinder",
+   "red_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 16,
+  "instruction": "find the red ball",
+  "target": "red_ball",
+  "steps": 22,
+  "objects": [
+   "red_ball",
+   "blue_ball",
+   "green_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 17,
+  "instruction": "head over to the box",
+  "target": "green_box",
+  "steps": 52,
+  "objects": [
+   "green_box",
+   "green_ball",
+   "blue_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 18,
+  "instruction": "go to the red box",
+  "target": "red_box",
+  "steps": 53,
+  "objects": [
+   "red_box",
+   "green_box",
+   "red_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 19,
+  "instruction": "navigate to the blue cylinder",
+  "target": "blue_cylinder",
+  "steps": 53,
+  "objects": [
+   "blue_cylinder",
+   "yellow_cylinder",
+   "blue_box",
+   "yellow_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 20,
+  "instruction": "go to the blue cylinder",
+  "target": "blue_cylinder",
+  "steps": 39,
+  "objects": [
+   "blue_cylinder",
+   "red_ball",
+   "red_box",
+   "green_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 21,
+  "instruction": "find the yellow one",
+  "target": "yellow_box",
+  "steps": 33,
+  "objects": [
+   "yellow_box",
+   "blue_cylinder",
+   "green_ball",
+   "red_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 22,
+  "instruction": "go to the green ball",
+  "target": "green_ball",
+  "steps": 49,
+  "objects": [
+   "green_ball",
+   "blue_box",
+   "green_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 23,
+  "instruction": "head over to the yellow ball",
+  "target": "yellow_ball",
+  "steps": 84,
+  "objects": [
+   "yellow_ball",
+   "red_cylinder",
+   "red_ball",
+   "yellow_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 24,
+  "instruction": "navigate to the yellow box",
+  "target": "yellow_box",
+  "steps": 42,
+  "objects": [
+   "yellow_box",
+   "green_box",
+   "red_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 25,
+  "instruction": "go to the red ball",
+  "target": "red_ball",
+  "steps": 71,
+  "objects": [
+   "red_ball",
+   "red_cylinder",
+   "blue_ball",
+   "red_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 26,
+  "instruction": "walk to the blue cylinder",
+  "target": "blue_cylinder",
+  "steps": 50,
+  "objects": [
+   "blue_cylinder",
+   "yellow_cylinder",
+   "red_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 27,
+  "instruction": "head over to the green box",
+  "target": "green_box",
+  "steps": 84,
+  "objects": [
+   "green_box",
+   "blue_box",
+   "yellow_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 28,
+  "instruction": "walk to the yellow box",
+  "target": "yellow_box",
+  "steps": 55,
+  "objects": [
+   "yellow_box",
+   "blue_box",
+   "blue_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 29,
+  "instruction": "walk to the red box",
+  "target": "red_box",
+  "steps": 87,
+  "objects": [
+   "red_box",
+   "blue_cylinder",
+   "blue_ball",
+   "yellow_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 30,
+  "instruction": "go to the box",
+  "target": "green_box",
+  "steps": 66,
+  "objects": [
+   "green_box",
+   "yellow_cylinder",
+   "red_cylinder",
+   "green_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 31,
+  "instruction": "find the red cylinder",
+  "target": "red_cylinder",
+  "steps": 41,
+  "objects": [
+   "red_cylinder",
+   "green_cylinder",
+   "yellow_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 32,
+  "instruction": "move toward the blue cylinder",
+  "target": "blue_cylinder",
+  "steps": 49,
+  "objects": [
+   "blue_cylinder",
+   "green_box",
+   "yellow_ball",
+   "green_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 33,
+  "instruction": "find the box",
+  "target": "red_box",
+  "steps": 36,
+  "objects": [
+   "red_box",
+   "red_cylinder",
+   "blue_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 34,
+  "instruction": "go to the blue cylinder",
+  "target": "blue_cylinder",
+  "steps": 42,
+  "objects": [
+   "blue_cylinder",
+   "blue_box",
+   "yellow_cylinder",
+   "blue_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 35,
+  "instruction": "move toward the blue box",
+  "target": "blue_box",
+  "steps": 66,
+  "objects": [
+   "blue_box",
+   "blue_cylinder",
+   "red_box",
+   "red_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 36,
+  "instruction": "head over to the blue cylinder",
+  "target": "blue_cylinder",
+  "steps": 36,
+  "objects": [
+   "blue_cylinder",
+   "blue_box",
+   "green_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 37,
+  "instruction": "find the red cylinder",
+  "target": "red_cylinder",
+  "steps": 34,
+  "objects": [
+   "red_cylinder",
+   "red_ball",
+   "yellow_cylinder",
+   "green_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 38,
+  "instruction": "move toward the red cylinder",
+  "target": "red_cylinder",
+  "steps": 86,
+  "objects": [
+   "red_cylinder",
+   "green_box",
+   "blue_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 39,
+  "instruction": "find the green box",
+  "target": "green_box",
+  "steps": 74,
+  "objects": [
+   "green_box",
+   "yellow_box",
+   "green_ball",
+   "red_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 40,
+  "instruction": "head over to the yellow ball",
+  "target": "yellow_ball",
+  "steps": 79,
+  "objects": [
+   "yellow_ball",
+   "yellow_box",
+   "yellow_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 41,
+  "instruction": "head over to the yellow box",
+  "target": "yellow_box",
+  "steps": 52,
+  "objects": [
+   "yellow_box",
+   "green_box",
+   "yellow_ball",
+   "yellow_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 42,
+  "instruction": "navigate to the green box",
+  "target": "green_box",
+  "steps": 66,
+  "objects": [
+   "green_box",
+   "yellow_box",
+   "blue_ball",
+   "yellow_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 43,
+  "instruction": "find the blue box",
+  "target": "blue_box",
+  "steps": 62,
+  "objects": [
+   "blue_box",
+   "green_ball",
+   "red_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 44,
+  "instruction": "navigate to the green ball",
+  "target": "green_ball",
+  "steps": 73,
+  "objects": [
+   "green_ball",
+   "blue_ball",
+   "yellow_ball",
+   "green_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 45,
+  "instruction": "go to the red ball",
+  "target": "red_ball",
+  "steps": 64,
+  "objects": [
+   "red_ball",
+   "yellow_box",
+   "yellow_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 46,
+  "instruction": "head over to the blue cylinder",
+  "target": "blue_cylinder",
+  "steps": 28,
+  "objects": [
+   "blue_cylinder",
+   "red_box",
+   "blue_box",
+   "green_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 47,
+  "instruction": "move toward the box",
+  "target": "yellow_box",
+  "steps": 50,
+  "objects": [
+   "yellow_box",
+   "green_cylinder",
+   "yellow_ball",
+   "blue_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 48,
+  "instruction": "move toward the blue box",
+  "target": "blue_box",
+  "steps": 47,
+  "objects": [
+   "blue_box",
+   "green_cylinder",
+   "yellow_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 49,
+  "instruction": "navigate to the blue cylinder",
+  "target": "blue_cylinder",
+  "steps": 69,
+  "objects": [
+   "blue_cylinder",
+   "green_cylinder",
+   "blue_ball",
+   "yellow_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 50,
+  "instruction": "go to the red cylinder",
+  "target": "red_cylinder",
+  "steps": 50,
+  "objects": [
+   "red_cylinder",
+   "red_ball",
+   "yellow_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 51,
+  "instruction": "move toward the red one",
+  "target": "red_cylinder",
+  "steps": 70,
+  "objects": [
+   "red_cylinder",
+   "green_ball",
+   "blue_cylinder",
+   "yellow_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 52,
+  "instruction": "navigate to the green cylinder",
+  "target": "green_cylinder",
+  "steps": 68,
+  "objects": [
+   "green_cylinder",
+   "green_ball",
+   "blue_ball",
+   "red_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 53,
+  "instruction": "move toward the yellow ball",
+  "target": "yellow_ball",
+  "steps": 53,
+  "objects": [
+   "yellow_ball",
+   "red_ball",
+   "red_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 54,
+  "instruction": "find the green box",
+  "target": "green_box",
+  "steps": 51,
+  "objects": [
+   "green_box",
+   "yellow_box",
+   "blue_box",
+   "yellow_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 55,
+  "instruction": "walk to the yellow ball",
+  "target": "yellow_ball",
+  "steps": 51,
+  "objects": [
+   "yellow_ball",
+   "yellow_box",
+   "green_ball",
+   "blue_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 56,
+  "instruction": "navigate to the green box",
+  "target": "green_box",
+  "steps": 54,
+  "objects": [
+   "green_box",
+   "green_ball",
+   "blue_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 57,
+  "instruction": "head over to the blue cylinder",
+  "target": "blue_cylinder",
+  "steps": 71,
+  "objects": [
+   "blue_cylinder",
+   "blue_ball",
+   "yellow_cylinder",
+   "red_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 58,
+  "instruction": "find the blue box",
+  "target": "blue_box",
+  "steps": 25,
+  "objects": [
+   "blue_box",
+   "blue_cylinder",
+   "red_box",
+   "blue_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 59,
+  "instruction": "find the cylinder",
+  "target": "blue_cylinder",
+  "steps": 34,
+  "objects": [
+   "blue_cylinder",
+   "yellow_ball",
+   "blue_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 60,
+  "instruction": "navigate to the blue box",
+  "target": "blue_box",
+  "steps": 67,
+  "objects": [
+   "blue_box",
+   "yellow_box",
+   "green_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 61,
+  "instruction": "walk to the green box",
+  "target": "green_box",
+  "steps": 40,
+  "objects": [
+   "green_box",
+   "green_ball",
+   "yellow_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 62,
+  "instruction": "walk to the yellow box",
+  "target": "yellow_box",
+  "steps": 26,
+  "objects": [
+   "yellow_box",
+   "green_box",
+   "red_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 63,
+  "instruction": "find the box",
+  "target": "yellow_box",
+  "steps": 80,
+  "objects": [
+   "yellow_box",
+   "green_cylinder",
+   "green_ball",
+   "blue_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 64,
+  "instruction": "walk to the red one",
+  "target": "red_cylinder",
+  "steps": 78,
+  "objects": [
+   "red_cylinder",
+   "yellow_cylinder",
+   "blue_ball",
+   "yellow_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 65,
+  "instruction": "move toward the red cylinder",
+  "target": "red_cylinder",
+  "steps": 66,
+  "objects": [
+   "red_cylinder",
+   "yellow_ball",
+   "green_box",
+   "yellow_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 66,
+  "instruction": "move toward the red ball",
+  "target": "red_ball",
+  "steps": 35,
+  "objects": [
+   "red_ball",
+   "blue_box",
+   "red_cylinder",
+   "green_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 67,
+  "instruction": "go to the green one",
+  "target": "green_cylinder",
+  "steps": 45,
+  "objects": [
+   "green_cylinder",
+   "yellow_box",
+   "blue_cylinder",
+   "yellow_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 68,
+  "instruction": "head over to the yellow box",
+  "target": "yellow_box",
+  "steps": 53,
+  "objects": [
+   "yellow_box",
+   "yellow_cylinder",
+   "green_cylinder",
+   "red_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 69,
+  "instruction": "navigate to the red box",
+  "target": "red_box",
+  "steps": 55,
+  "objects": [
+   "red_box",
+   "blue_ball",
+   "red_ball",
+   "blue_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 70,
+  "instruction": "navigate to the yellow ball",
+  "target": "yellow_ball",
+  "steps": 46,
+  "objects": [
+   "yellow_ball",
+   "blue_ball",
+   "red_cylinder",
+   "yellow_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 71,
+  "instruction": "move toward the green ball",
+  "target": "green_ball",
+  "steps": 37,
+  "objects": [
+   "green_ball",
+   "blue_box",
+   "blue_ball",
+   "red_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 72,
+  "instruction": "head over to the green ball",
+  "target": "green_ball",
+  "steps": 47,
+  "objects": [
+   "green_ball",
+   "yellow_ball",
+   "red_ball",
+   "red_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 73,
+  "instruction": "walk to the blue box",
+  "target": "blue_box",
+  "steps": 29,
+  "objects": [
+   "blue_box",
+   "blue_ball",
+   "red_box",
+   "green_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 74,
+  "instruction": "move toward the green ball",
+  "target": "green_ball",
+  "steps": 56,
+  "objects": [
+   "green_ball",
+   "green_box",
+   "red_ball",
+   "blue_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 75,
+  "instruction": "walk to the green ball",
+  "target": "green_ball",
+  "steps": 52,
+  "objects": [
+   "green_ball",
+   "blue_cylinder",
+   "green_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 76,
+  "instruction": "navigate to the red cylinder",
+  "target": "red_cylinder",
+  "steps": 44,
+  "objects": [
+   "red_cylinder",
+   "blue_ball",
+   "red_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 77,
+  "instruction": "move toward the yellow ball",
+  "target": "yellow_ball",
+  "steps": 53,
+  "objects": [
+   "yellow_ball",
+   "yellow_cylinder",
+   "blue_cylinder",
+   "yellow_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 78,
+  "instruction": "find the blue cylinder",
+  "target": "blue_cylinder",
+  "steps": 65,
+  "objects": [
+   "blue_cylinder",
+   "green_cylinder",
+   "red_cylinder",
+   "blue_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 79,
+  "instruction": "head over to the red ball",
+  "target": "red_ball",
+  "steps": 36,
+  "objects": [
+   "red_ball",
+   "blue_ball",
+   "yellow_cylinder",
+   "green_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 80,
+  "instruction": "move toward the red ball",
+  "target": "red_ball",
+  "steps": 29,
+  "objects": [
+   "red_ball",
+   "yellow_cylinder",
+   "blue_ball",
+   "green_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 81,
+  "instruction": "walk to the red box",
+  "target": "red_box",
+  "steps": 49,
+  "objects": [
+   "red_box",
+   "green_box",
+   "blue_box",
+   "red_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 82,
+  "instruction": "walk to the red ball",
+  "target": "red_ball",
+  "steps": 71,
+  "objects": [
+   "red_ball",
+   "blue_ball",
+   "red_cylinder",
+   "yellow_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 83,
+  "instruction": "head over to the green cylinder",
+  "target": "green_cylinder",
+  "steps": 72,
+  "objects": [
+   "green_cylinder",
+   "green_box",
+   "yellow_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 84,
+  "instruction": "navigate to the green box",
+  "target": "green_box",
+  "steps": 43,
+  "objects": [
+   "green_box",
+   "red_box",
+   "red_ball",
+   "yellow_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 85,
+  "instruction": "head over to the yellow box",
+  "target": "yellow_box",
+  "steps": 57,
+  "objects": [
+   "yellow_box",
+   "yellow_cylinder",
+   "yellow_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 86,
+  "instruction": "head over to the yellow ball",
+  "target": "yellow_ball",
+  "steps": 55,
+  "objects": [
+   "yellow_ball",
+   "red_cylinder",
+   "blue_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 87,
+  "instruction": "head over to the blue box",
+  "target": "blue_box",
+  "steps": 76,
+  "objects": [
+   "blue_box",
+   "yellow_box",
+   "blue_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 88,
+  "instruction": "find the green box",
+  "target": "green_box",
+  "steps": 61,
+  "objects": [
+   "green_box",
+   "yellow_ball",
+   "blue_cylinder",
+   "green_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 89,
+  "instruction": "move toward the green box",
+  "target": "green_box",
+  "steps": 101,
+  "objects": [
+   "green_box",
+   "red_ball",
+   "green_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 90,
+  "instruction": "move toward the green box",
+  "target": "green_box",
+  "steps": 71,
+  "objects": [
+   "green_box",
+   "green_cylinder",
+   "yellow_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 91,
+  "instruction": "navigate to the green one",
+  "target": "green_cylinder",
+  "steps": 27,
+  "objects": [
+   "green_cylinder",
+   "blue_cylinder",
+   "yellow_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 92,
+  "instruction": "walk to the yellow box",
+  "target": "yellow_box",
+  "steps": 71,
+  "objects": [
+   "yellow_box",
+   "red_cylinder",
+   "blue_ball",
+   "yellow_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 93,
+  "instruction": "navigate to the yellow box",
+  "target": "yellow_box",
+  "steps": 45,
+  "objects": [
+   "yellow_box",
+   "red_box",
+   "yellow_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 94,
+  "instruction": "navigate to the red box",
+  "target": "red_box",
+  "steps": 89,
+  "objects": [
+   "red_box",
+   "red_ball",
+   "green_box",
+   "green_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 95,
+  "instruction": "head over to the yellow ball",
+  "target": "yellow_ball",
+  "steps": 78,
+  "objects": [
+   "yellow_ball",
+   "yellow_cylinder",
+   "green_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 96,
+  "instruction": "go to the red box",
+  "target": "red_box",
+  "steps": 43,
+  "objects": [
+   "red_box",
+   "red_ball",
+   "yellow_box",
+   "green_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 97,
+  "instruction": "find the green box",
+  "target": "green_box",
+  "steps": 64,
+  "objects": [
+   "green_box",
+   "green_cylinder",
+   "blue_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 98,
+  "instruction": "head over to the red cylinder",
+  "target": "red_cylinder",
+  "steps": 47,
+  "objects": [
+   "red_cylinder",
+   "green_cylinder",
+   "red_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 99,
+  "instruction": "walk to the cylinder",
+  "target": "blue_cylinder",
+  "steps": 43,
+  "objects": [
+   "blue_cylinder",
+   "blue_ball",
+   "yellow_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 100,
+  "instruction": "go to the box",
+  "target": "blue_box",
+  "steps": 71,
+  "objects": [
+   "blue_box",
+   "blue_ball",
+   "green_cylinder",
+   "green_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 101,
+  "instruction": "find the blue cylinder",
+  "target": "blue_cylinder",
+  "steps": 89,
+  "objects": [
+   "blue_cylinder",
+   "yellow_ball",
+   "red_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 102,
+  "instruction": "go to the red box",
+  "target": "red_box",
+  "steps": 55,
+  "objects": [
+   "red_box",
+   "blue_box",
+   "red_cylinder",
+   "green_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 103,
+  "instruction": "move toward the blue box",
+  "target": "blue_box",
+  "steps": 44,
+  "objects": [
+   "blue_box",
+   "green_ball",
+   "yellow_box",
+   "green_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 104,
+  "instruction": "navigate to the blue cylinder",
+  "target": "blue_cylinder",
+  "steps": 72,
+  "objects": [
+   "blue_cylinder",
+   "green_box",
+   "yellow_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 105,
+  "instruction": "find the green box",
+  "target": "green_box",
+  "steps": 33,
+  "objects": [
+   "green_box",
+   "blue_box",
+   "blue_ball",
+   "green_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 106,
+  "instruction": "move toward the blue cylinder",
+  "target": "blue_cylinder",
+  "steps": 27,
+  "objects": [
+   "blue_cylinder",
+   "blue_box",
+   "red_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 107,
+  "instruction": "go to the blue cylinder",
+  "target": "blue_cylinder",
+  "steps": 73,
+  "objects": [
+   "blue_cylinder",
+   "red_box",
+   "green_box",
+   "green_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 108,
+  "instruction": "move toward the blue box",
+  "target": "blue_box",
+  "steps": 26,
+  "objects": [
+   "blue_box",
+   "yellow_ball",
+   "red_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 109,
+  "instruction": "find the red box",
+  "target": "red_box",
+  "steps": 76,
+  "objects": [
+   "red_box",
+   "blue_cylinder",
+   "green_ball",
+   "green_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 110,
+  "instruction": "go to the green ball",
+  "target": "green_ball",
+  "steps": 62,
+  "objects": [
+   "green_ball",
+   "yellow_ball",
+   "blue_box",
+   "green_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 111,
+  "instruction": "go to the green ball",
+  "target": "green_ball",
+  "steps": 52,
+  "objects": [
+   "green_ball",
+   "blue_box",
+   "blue_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 112,
+  "instruction": "walk to the yellow box",
+  "target": "yellow_box",
+  "steps": 37,
+  "objects": [
+   "yellow_box",
+   "green_box",
+   "green_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 113,
+  "instruction": "walk to the blue one",
+  "target": "blue_cylinder",
+  "steps": 54,
+  "objects": [
+   "blue_cylinder",
+   "green_cylinder",
+   "green_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 114,
+  "instruction": "navigate to the blue cylinder",
+  "target": "blue_cylinder",
+  "steps": 56,
+  "objects": [
+   "blue_cylinder",
+   "blue_box",
+   "yellow_cylinder",
+   "green_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 115,
+  "instruction": "find the green box",
+  "target": "green_box",
+  "steps": 61,
+  "objects": [
+   "green_box",
+   "green_ball",
+   "green_cylinder",
+   "red_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 116,
+  "instruction": "navigate to the red one",
+  "target": "red_ball",
+  "steps": 40,
+  "objects": [
+   "red_ball",
+   "yellow_ball",
+   "blue_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 117,
+  "instruction": "walk to the yellow box",
+  "target": "yellow_box",
+  "steps": 42,
+  "objects": [
+   "yellow_box",
+   "green_cylinder",
+   "yellow_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 118,
+  "instruction": "go to the red cylinder",
+  "target": "red_cylinder",
+  "steps": 54,
+  "objects": [
+   "red_cylinder",
+   "red_box",
+   "red_ball",
+   "blue_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 119,
+  "instruction": "go to the red cylinder",
+  "target": "red_cylinder",
+  "steps": 58,
+  "objects": [
+   "red_cylinder",
+   "blue_ball",
+   "red_box",
+   "blue_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 120,
+  "instruction": "navigate to the ball",
+  "target": "green_ball",
+  "steps": 30,
+  "objects": [
+   "green_ball",
+   "red_cylinder",
+   "green_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 121,
+  "instruction": "move toward the yellow one",
+  "target": "yellow_ball",
+  "steps": 68,
+  "objects": [
+   "yellow_ball",
+   "blue_ball",
+   "blue_box",
+   "green_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 122,
+  "instruction": "head over to the blue box",
+  "target": "blue_box",
+  "steps": 46,
+  "objects": [
+   "blue_box",
+   "green_box",
+   "blue_cylinder",
+   "red_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 123,
+  "instruction": "navigate to the yellow ball",
+  "target": "yellow_ball",
+  "steps": 43,
+  "objects": [
+   "yellow_ball",
+   "blue_ball",
+   "red_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 124,
+  "instruction": "head over to the yellow box",
+  "target": "yellow_box",
+  "steps": 61,
+  "objects": [
+   "yellow_box",
+   "green_cylinder",
+   "green_ball",
+   "blue_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 125,
+  "instruction": "move toward the red cylinder",
+  "target": "red_cylinder",
+  "steps": 20,
+  "objects": [
+   "red_cylinder",
+   "red_ball",
+   "green_cylinder",
+   "red_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 126,
+  "instruction": "move toward the yellow box",
+  "target": "yellow_box",
+  "steps": 39,
+  "objects": [
+   "yellow_box",
+   "red_box",
+   "green_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 127,
+  "instruction": "move toward the red cylinder",
+  "target": "red_cylinder",
+  "steps": 51,
+  "objects": [
+   "red_cylinder",
+   "red_box",
+   "yellow_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 128,
+  "instruction": "move toward the yellow box",
+  "target": "yellow_box",
+  "steps": 60,
+  "objects": [
+   "yellow_box",
+   "red_box",
+   "yellow_cylinder",
+   "green_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 129,
+  "instruction": "head over to the red box",
+  "target": "red_box",
+  "steps": 45,
+  "objects": [
+   "red_box",
+   "blue_box",
+   "blue_ball",
+   "red_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 130,
+  "instruction": "navigate to the red cylinder",
+  "target": "red_cylinder",
+  "steps": 48,
+  "objects": [
+   "red_cylinder",
+   "red_box",
+   "green_box",
+   "yellow_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 131,
+  "instruction": "head over to the red box",
+  "target": "red_box",
+  "steps": 34,
+  "objects": [
+   "red_box",
+   "blue_box",
+   "blue_ball",
+   "green_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 132,
+  "instruction": "find the green one",
+  "target": "green_cylinder",
+  "steps": 73,
+  "objects": [
+   "green_cylinder",
+   "yellow_cylinder",
+   "red_box",
+   "blue_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 133,
+  "instruction": "head over to the green box",
+  "target": "green_box",
+  "steps": 34,
+  "objects": [
+   "green_box",
+   "blue_box",
+   "yellow_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 134,
+  "instruction": "go to the blue one",
+  "target": "blue_cylinder",
+  "steps": 47,
+  "objects": [
+   "blue_cylinder",
+   "yellow_box",
+   "green_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 135,
+  "instruction": "navigate to the green box",
+  "target": "green_box",
+  "steps": 68,
+  "objects": [
+   "green_box",
+   "green_ball",
+   "yellow_box",
+   "red_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 136,
+  "instruction": "move toward the red box",
+  "target": "red_box",
+  "steps": 70,
+  "objects": [
+   "red_box",
+   "red_ball",
+   "green_cylinder",
+   "blue_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 137,
+  "instruction": "go to the yellow box",
+  "target": "yellow_box",
+  "steps": 56,
+  "objects": [
+   "yellow_box",
+   "blue_box",
+   "red_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 138,
+  "instruction": "find the yellow box",
+  "target": "yellow_box",
+  "steps": 62,
+  "objects": [
+   "yellow_box",
+   "green_ball",
+   "red_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 139,
+  "instruction": "go to the blue box",
+  "target": "blue_box",
+  "steps": 63,
+  "objects": [
+   "blue_box",
+   "green_box",
+   "yellow_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 140,
+  "instruction": "navigate to the cylinder",
+  "target": "green_cylinder",
+  "steps": 32,
+  "objects": [
+   "green_cylinder",
+   "yellow_ball",
+   "green_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 141,
+  "instruction": "move toward the green box",
+  "target": "green_box",
+  "steps": 53,
+  "objects": [
+   "green_box",
+   "yellow_box",
+   "blue_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 142,
+  "instruction": "move toward the green one",
+  "target": "green_cylinder",
+  "steps": 80,
+  "objects": [
+   "green_cylinder",
+   "blue_cylinder",
+   "blue_box",
+   "red_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 143,
+  "instruction": "head over to the red cylinder",
+  "target": "red_cylinder",
+  "steps": 65,
+  "objects": [
+   "red_cylinder",
+   "yellow_cylinder",
+   "blue_box",
+   "yellow_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 144,
+  "instruction": "go to the red box",
+  "target": "red_box",
+  "steps": 49,
+  "objects": [
+   "red_box",
+   "blue_ball",
+   "blue_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 145,
+  "instruction": "go to the yellow ball",
+  "target": "yellow_ball",
+  "steps": 20,
+  "objects": [
+   "yellow_ball",
+   "green_ball",
+   "red_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 146,
+  "instruction": "go to the green one",
+  "target": "green_cylinder",
+  "steps": 28,
+  "objects": [
+   "green_cylinder",
+   "red_cylinder",
+   "red_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 147,
+  "instruction": "navigate to the yellow box",
+  "target": "yellow_box",
+  "steps": 52,
+  "objects": [
+   "yellow_box",
+   "blue_cylinder",
+   "green_box",
+   "yellow_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 148,
+  "instruction": "move toward the yellow box",
+  "target": "yellow_box",
+  "steps": 34,
+  "objects": [
+   "yellow_box",
+   "red_ball",
+   "green_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 149,
+  "instruction": "head over to the red box",
+  "target": "red_box",
+  "steps": 73,
+  "objects": [
+   "red_box",
+   "blue_ball",
+   "yellow_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 150,
+  "instruction": "head over to the green ball",
+  "target": "green_ball",
+  "steps": 47,
+  "objects": [
+   "green_ball",
+   "red_ball",
+   "yellow_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 151,
+  "instruction": "find the red one",
+  "target": "red_cylinder",
+  "steps": 41,
+  "objects": [
+   "red_cylinder",
+   "yellow_cylinder",
+   "blue_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 152,
+  "instruction": "head over to the red box",
+  "target": "red_box",
+  "steps": 40,
+  "objects": [
+   "red_box",
+   "red_cylinder",
+   "blue_box",
+   "red_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 153,
+  "instruction": "find the green ball",
+  "target": "green_ball",
+  "steps": 37,
+  "objects": [
+   "green_ball",
+   "yellow_ball",
+   "blue_cylinder",
+   "green_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 154,
+  "instruction": "navigate to the green cylinder",
+  "target": "green_cylinder",
+  "steps": 53,
+  "objects": [
+   "green_cylinder",
+   "green_ball",
+   "yellow_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 155,
+  "instruction": "walk to the red box",
+  "target": "red_box",
+  "steps": 74,
+  "objects": [
+   "red_box",
+   "red_cylinder",
+   "green_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 156,
+  "instruction": "head over to the red cylinder",
+  "target": "red_cylinder",
+  "steps": 38,
+  "objects": [
+   "red_cylinder",
+   "yellow_ball",
+   "green_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 157,
+  "instruction": "navigate to the red one",
+  "target": "red_box",
+  "steps": 31,
+  "objects": [
+   "red_box",
+   "yellow_box",
+   "blue_ball",
+   "green_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 158,
+  "instruction": "walk to the box",
+  "target": "blue_box",
+  "steps": 47,
+  "objects": [
+   "blue_box",
+   "yellow_cylinder",
+   "green_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 159,
+  "instruction": "head over to the green one",
+  "target": "green_ball",
+  "steps": 61,
+  "objects": [
+   "green_ball",
+   "blue_ball",
+   "yellow_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 160,
+  "instruction": "find the green ball",
+  "target": "green_ball",
+  "steps": 54,
+  "objects": [
+   "green_ball",
+   "green_box",
+   "blue_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 161,
+  "instruction": "navigate to the yellow ball",
+  "target": "yellow_ball",
+  "steps": 56,
+  "objects": [
+   "yellow_ball",
+   "red_cylinder",
+   "blue_cylinder",
+   "green_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 162,
+  "instruction": "walk to the green cylinder",
+  "target": "green_cylinder",
+  "steps": 34,
+  "objects": [
+   "green_cylinder",
+   "yellow_cylinder",
+   "green_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 163,
+  "instruction": "walk to the yellow ball",
+  "target": "yellow_ball",
+  "steps": 53,
+  "objects": [
+   "yellow_ball",
+   "red_cylinder",
+   "red_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 164,
+  "instruction": "head over to the red ball",
+  "target": "red_ball",
+  "steps": 30,
+  "objects": [
+   "red_ball",
+   "yellow_box",
+   "green_ball",
+   "red_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 165,
+  "instruction": "find the green box",
+  "target": "green_box",
+  "steps": 79,
+  "objects": [
+   "green_box",
+   "blue_box",
+   "yellow_ball",
+   "red_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 166,
+  "instruction": "walk to the yellow ball",
+  "target": "yellow_ball",
+  "steps": 61,
+  "objects": [
+   "yellow_ball",
+   "green_ball",
+   "yellow_cylinder",
+   "blue_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 167,
+  "instruction": "find the blue box",
+  "target": "blue_box",
+  "steps": 43,
+  "objects": [
+   "blue_box",
+   "green_cylinder",
+   "red_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 168,
+  "instruction": "navigate to the blue box",
+  "target": "blue_box",
+  "steps": 54,
+  "objects": [
+   "blue_box",
+   "blue_cylinder",
+   "yellow_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 169,
+  "instruction": "go to the green cylinder",
+  "target": "green_cylinder",
+  "steps": 23,
+  "objects": [
+   "green_cylinder",
+   "red_ball",
+   "yellow_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 170,
+  "instruction": "head over to the green cylinder",
+  "target": "green_cylinder",
+  "steps": 45,
+  "objects": [
+   "green_cylinder",
+   "green_ball",
+   "blue_ball",
+   "yellow_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 171,
+  "instruction": "go to the green ball",
+  "target": "green_ball",
+  "steps": 79,
+  "objects": [
+   "green_ball",
+   "red_ball",
+   "blue_cylinder",
+   "yellow_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 172,
+  "instruction": "navigate to the blue box",
+  "target": "blue_box",
+  "steps": 91,
+  "objects": [
+   "blue_box",
+   "yellow_box",
+   "blue_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 173,
+  "instruction": "go to the red one",
+  "target": "red_ball",
+  "steps": 41,
+  "objects": [
+   "red_ball",
+   "green_ball",
+   "blue_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 174,
+  "instruction": "move toward the red ball",
+  "target": "red_ball",
+  "steps": 26,
+  "objects": [
+   "red_ball",
+   "blue_cylinder",
+   "blue_box",
+   "yellow_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 175,
+  "instruction": "go to the yellow one",
+  "target": "yellow_box",
+  "steps": 71,
+  "objects": [
+   "yellow_box",
+   "blue_box",
+   "red_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 176,
+  "instruction": "walk to the yellow ball",
+  "target": "yellow_ball",
+  "steps": 65,
+  "objects": [
+   "yellow_ball",
+   "yellow_box",
+   "red_cylinder",
+   "green_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 177,
+  "instruction": "go to the red cylinder",
+  "target": "red_cylinder",
+  "steps": 85,
+  "objects": [
+   "red_cylinder",
+   "yellow_cylinder",
+   "green_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 178,
+  "instruction": "navigate to the yellow box",
+  "target": "yellow_box",
+  "steps": 68,
+  "objects": [
+   "yellow_box",
+   "green_cylinder",
+   "yellow_cylinder",
+   "green_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 179,
+  "instruction": "go to the blue box",
+  "target": "blue_box",
+  "steps": 54,
+  "objects": [
+   "blue_box",
+   "green_box",
+   "green_ball",
+   "yellow_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 180,
+  "instruction": "find the box",
+  "target": "red_box",
+  "steps": 56,
+  "objects": [
+   "red_box",
+   "red_cylinder",
+   "blue_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 181,
+  "instruction": "find the green one",
+  "target": "green_cylinder",
+  "steps": 30,
+  "objects": [
+   "green_cylinder",
+   "yellow_box",
+   "blue_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 182,
+  "instruction": "walk to the green box",
+  "target": "green_box",
+  "steps": 43,
+  "objects": [
+   "green_box",
+   "yellow_ball",
+   "yellow_box",
+   "blue_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 183,
+  "instruction": "find the green one",
+  "target": "green_box",
+  "steps": 57,
+  "objects": [
+   "green_box",
+   "red_box",
+   "blue_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 184,
+  "instruction": "find the yellow ball",
+  "target": "yellow_ball",
+  "steps": 58,
+  "objects": [
+   "yellow_ball",
+   "blue_ball",
+   "yellow_cylinder",
+   "blue_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 185,
+  "instruction": "move toward the blue cylinder",
+  "target": "blue_cylinder",
+  "steps": 87,
+  "objects": [
+   "blue_cylinder",
+   "blue_ball",
+   "green_box",
+   "green_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 186,
+  "instruction": "navigate to the box",
+  "target": "blue_box",
+  "steps": 60,
+  "objects": [
+   "blue_box",
+   "yellow_cylinder",
+   "green_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 187,
+  "instruction": "head over to the red ball",
+  "target": "red_ball",
+  "steps": 25,
+  "objects": [
+   "red_ball",
+   "blue_ball",
+   "green_ball",
+   "green_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 188,
+  "instruction": "head over to the blue cylinder",
+  "target": "blue_cylinder",
+  "steps": 33,
+  "objects": [
+   "blue_cylinder",
+   "blue_ball",
+   "green_cylinder",
+   "blue_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 189,
+  "instruction": "navigate to the green ball",
+  "target": "green_ball",
+  "steps": 56,
+  "objects": [
+   "green_ball",
+   "blue_cylinder",
+   "red_ball",
+   "green_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 190,
+  "instruction": "find the red box",
+  "target": "red_box",
+  "steps": 42,
+  "objects": [
+   "red_box",
+   "green_cylinder",
+   "yellow_box",
+   "yellow_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 191,
+  "instruction": "head over to the red box",
+  "target": "red_box",
+  "steps": 52,
+  "objects": [
+   "red_box",
+   "red_cylinder",
+   "blue_cylinder",
+   "blue_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 192,
+  "instruction": "find the red cylinder",
+  "target": "red_cylinder",
+  "steps": 55,
+  "objects": [
+   "red_cylinder",
+   "green_ball",
+   "yellow_cylinder",
+   "blue_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 193,
+  "instruction": "move toward the blue cylinder",
+  "target": "blue_cylinder",
+  "steps": 65,
+  "objects": [
+   "blue_cylinder",
+   "blue_box",
+   "blue_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 194,
+  "instruction": "go to the yellow ball",
+  "target": "yellow_ball",
+  "steps": 87,
+  "objects": [
+   "yellow_ball",
+   "blue_cylinder",
+   "blue_ball",
+   "green_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 195,
+  "instruction": "move toward the yellow box",
+  "target": "yellow_box",
+  "steps": 52,
+  "objects": [
+   "yellow_box",
+   "yellow_cylinder",
+   "red_box",
+   "red_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 196,
+  "instruction": "navigate to the box",
+  "target": "red_box",
+  "steps": 73,
+  "objects": [
+   "red_box",
+   "green_ball",
+   "yellow_cylinder",
+   "red_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 197,
+  "instruction": "move toward the green ball",
+  "target": "green_ball",
+  "steps": 68,
+  "objects": [
+   "green_ball",
+   "yellow_box",
+   "yellow_ball",
+   "blue_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 198,
+  "instruction": "move toward the red cylinder",
+  "target": "red_cylinder",
+  "steps": 54,
+  "objects": [
+   "red_cylinder",
+   "red_ball",
+   "yellow_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 199,
+  "instruction": "navigate to the ball",
+  "target": "green_ball",
+  "steps": 55,
+  "objects": [
+   "green_ball",
+   "blue_cylinder",
+   "red_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 200,
+  "instruction": "move toward the green box",
+  "target": "green_box",
+  "steps": 46,
+  "objects": [
+   "green_box",
+   "blue_cylinder",
+   "yellow_box",
+   "yellow_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 201,
+  "instruction": "head over to the blue cylinder",
+  "target": "blue_cylinder",
+  "steps": 44,
+  "objects": [
+   "blue_cylinder",
+   "green_ball",
+   "red_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 202,
+  "instruction": "find the green cylinder",
+  "target": "green_cylinder",
+  "steps": 48,
+  "objects": [
+   "green_cylinder",
+   "red_ball",
+   "yellow_ball",
+   "green_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 203,
+  "instruction": "walk to the red cylinder",
+  "target": "red_cylinder",
+  "steps": 28,
+  "objects": [
+   "red_cylinder",
+   "green_box",
+   "yellow_ball",
+   "yellow_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 204,
+  "instruction": "head over to the blue cylinder",
+  "target": "blue_cylinder",
+  "steps": 55,
+  "objects": [
+   "blue_cylinder",
+   "yellow_cylinder",
+   "blue_box",
+   "red_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 205,
+  "instruction": "head over to the red one",
+  "target": "red_box",
+  "steps": 41,
+  "objects": [
+   "red_box",
+   "yellow_box",
+   "green_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 206,
+  "instruction": "head over to the yellow ball",
+  "target": "yellow_ball",
+  "steps": 64,
+  "objects": [
+   "yellow_ball",
+   "blue_ball",
+   "green_box",
+   "yellow_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 207,
+  "instruction": "find the blue box",
+  "target": "blue_box",
+  "steps": 31,
+  "objects": [
+   "blue_box",
+   "red_ball",
+   "blue_cylinder",
+   "red_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 208,
+  "instruction": "go to the green box",
+  "target": "green_box",
+  "steps": 43,
+  "objects": [
+   "green_box",
+   "green_cylinder",
+   "yellow_ball",
+   "yellow_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 209,
+  "instruction": "go to the cylinder",
+  "target": "green_cylinder",
+  "steps": 82,
+  "objects": [
+   "green_cylinder",
+   "green_ball",
+   "blue_box",
+   "yellow_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 210,
+  "instruction": "go to the red cylinder",
+  "target": "red_cylinder",
+  "steps": 36,
+  "objects": [
+   "red_cylinder",
+   "red_box",
+   "yellow_cylinder",
+   "blue_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 211,
+  "instruction": "walk to the yellow box",
+  "target": "yellow_box",
+  "steps": 67,
+  "objects": [
+   "yellow_box",
+   "red_ball",
+   "blue_cylinder",
+   "yellow_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 212,
+  "instruction": "go to the yellow ball",
+  "target": "yellow_ball",
+  "steps": 89,
+  "objects": [
+   "yellow_ball",
+   "green_ball",
+   "red_cylinder",
+   "red_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 213,
+  "instruction": "move toward the box",
+  "target": "red_box",
+  "steps": 68,
+  "objects": [
+   "red_box",
+   "red_cylinder",
+   "red_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 214,
+  "instruction": "walk to the blue one",
+  "target": "blue_cylinder",
+  "steps": 39,
+  "objects": [
+   "blue_cylinder",
+   "green_ball",
+   "red_ball",
+   "red_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 215,
+  "instruction": "go to the red one",
+  "target": "red_ball",
+  "steps": 41,
+  "objects": [
+   "red_ball",
+   "blue_cylinder",
+   "blue_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 216,
+  "instruction": "move toward the yellow ball",
+  "target": "yellow_ball",
+  "steps": 56,
+  "objects": [
+   "yellow_ball",
+   "blue_ball",
+   "red_box",
+   "yellow_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 217,
+  "instruction": "find the blue box",
+  "target": "blue_box",
+  "steps": 55,
+  "objects": [
+   "blue_box",
+   "yellow_box",
+   "green_box",
+   "red_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 218,
+  "instruction": "find the green box",
+  "target": "green_box",
+  "steps": 59,
+  "objects": [
+   "green_box",
+   "red_cylinder",
+   "red_box",
+   "yellow_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 219,
+  "instruction": "navigate to the red ball",
+  "target": "red_ball",
+  "steps": 38,
+  "objects": [
+   "red_ball",
+   "yellow_ball",
+   "red_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 220,
+  "instruction": "navigate to the ball",
+  "target": "yellow_ball",
+  "steps": 59,
+  "objects": [
+   "yellow_ball",
+   "yellow_box",
+   "yellow_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 221,
+  "instruction": "walk to the red cylinder",
+  "target": "red_cylinder",
+  "steps": 51,
+  "objects": [
+   "red_cylinder",
+   "yellow_ball",
+   "blue_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 222,
+  "instruction": "move toward the blue box",
+  "target": "blue_box",
+  "steps": 59,
+  "objects": [
+   "blue_box",
+   "blue_cylinder",
+   "red_cylinder",
+   "yellow_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 223,
+  "instruction": "move toward the red box",
+  "target": "red_box",
+  "steps": 67,
+  "objects": [
+   "red_box",
+   "green_box",
+   "red_cylinder",
+   "blue_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 224,
+  "instruction": "navigate to the yellow ball",
+  "target": "yellow_ball",
+  "steps": 62,
+  "objects": [
+   "yellow_ball",
+   "yellow_cylinder",
+   "blue_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 225,
+  "instruction": "head over to the box",
+  "target": "green_box",
+  "steps": 67,
+  "objects": [
+   "green_box",
+   "yellow_ball",
+   "yellow_cylinder",
+   "red_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 226,
+  "instruction": "find the yellow ball",
+  "target": "yellow_ball",
+  "steps": 77,
+  "objects": [
+   "yellow_ball",
+   "red_ball",
+   "green_cylinder",
+   "blue_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 227,
+  "instruction": "navigate to the green box",
+  "target": "green_box",
+  "steps": 49,
+  "objects": [
+   "green_box",
+   "blue_box",
+   "red_ball",
+   "green_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 228,
+  "instruction": "go to the red cylinder",
+  "target": "red_cylinder",
+  "steps": 46,
+  "objects": [
+   "red_cylinder",
+   "blue_cylinder",
+   "red_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 229,
+  "instruction": "navigate to the red cylinder",
+  "target": "red_cylinder",
+  "steps": 52,
+  "objects": [
+   "red_cylinder",
+   "green_cylinder",
+   "blue_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 230,
+  "instruction": "go to the green box",
+  "target": "green_box",
+  "steps": 38,
+  "objects": [
+   "green_box",
+   "yellow_ball",
+   "red_ball",
+   "green_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 231,
+  "instruction": "find the yellow one",
+  "target": "yellow_box",
+  "steps": 64,
+  "objects": [
+   "yellow_box",
+   "blue_ball",
+   "blue_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 232,
+  "instruction": "head over to the blue box",
+  "target": "blue_box",
+  "steps": 46,
+  "objects": [
+   "blue_box",
+   "yellow_ball",
+   "green_box",
+   "blue_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 233,
+  "instruction": "go to the blue box",
+  "target": "blue_box",
+  "steps": 65,
+  "objects": [
+   "blue_box",
+   "blue_ball",
+   "blue_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 234,
+  "instruction": "find the red one",
+  "target": "red_cylinder",
+  "steps": 40,
+  "objects": [
+   "red_cylinder",
+   "green_cylinder",
+   "yellow_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 235,
+  "instruction": "move toward the ball",
+  "target": "yellow_ball",
+  "steps": 52,
+  "objects": [
+   "yellow_ball",
+   "yellow_cylinder",
+   "red_box",
+   "blue_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 236,
+  "instruction": "move toward the green ball",
+  "target": "green_ball",
+  "steps": 54,
+  "objects": [
+   "green_ball",
+   "green_box",
+   "yellow_box",
+   "blue_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 237,
+  "instruction": "move toward the blue box",
+  "target": "blue_box",
+  "steps": 81,
+  "objects": [
+   "blue_box",
+   "blue_cylinder",
+   "blue_ball",
+   "red_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 238,
+  "instruction": "find the green box",
+  "target": "green_box",
+  "steps": 64,
+  "objects": [
+   "green_box",
+   "blue_box",
+   "blue_cylinder",
+   "red_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 239,
+  "instruction": "navigate to the box",
+  "target": "red_box",
+  "steps": 65,
+  "objects": [
+   "red_box",
+   "yellow_ball",
+   "red_cylinder",
+   "blue_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 240,
+  "instruction": "find the blue cylinder",
+  "target": "blue_cylinder",
+  "steps": 35,
+  "objects": [
+   "blue_cylinder",
+   "yellow_box",
+   "yellow_ball",
+   "yellow_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 241,
+  "instruction": "navigate to the blue box",
+  "target": "blue_box",
+  "steps": 26,
+  "objects": [
+   "blue_box",
+   "green_box",
+   "red_ball",
+   "blue_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 242,
+  "instruction": "find the red ball",
+  "target": "red_ball",
+  "steps": 44,
+  "objects": [
+   "red_ball",
+   "blue_box",
+   "yellow_box",
+   "red_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 243,
+  "instruction": "navigate to the green ball",
+  "target": "green_ball",
+  "steps": 77,
+  "objects": [
+   "green_ball",
+   "blue_box",
+   "green_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 244,
+  "instruction": "head over to the red ball",
+  "target": "red_ball",
+  "steps": 57,
+  "objects": [
+   "red_ball",
+   "green_ball",
+   "red_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 245,
+  "instruction": "go to the blue box",
+  "target": "blue_box",
+  "steps": 51,
+  "objects": [
+   "blue_box",
+   "blue_cylinder",
+   "green_ball",
+   "red_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 246,
+  "instruction": "walk to the green ball",
+  "target": "green_ball",
+  "steps": 29,
+  "objects": [
+   "green_ball",
+   "blue_ball",
+   "green_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 247,
+  "instruction": "walk to the yellow ball",
+  "target": "yellow_ball",
+  "steps": 61,
+  "objects": [
+   "yellow_ball",
+   "blue_ball",
+   "green_ball",
+   "blue_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 248,
+  "instruction": "head over to the cylinder",
+  "target": "green_cylinder",
+  "steps": 76,
+  "objects": [
+   "green_cylinder",
+   "yellow_box",
+   "green_ball",
+   "red_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 249,
+  "instruction": "find the green ball",
+  "target": "green_ball",
+  "steps": 51,
+  "objects": [
+   "green_ball",
+   "yellow_ball",
+   "red_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 250,
+  "instruction": "go to the green ball",
+  "target": "green_ball",
+  "steps": 53,
+  "objects": [
+   "green_ball",
+   "yellow_ball",
+   "green_cylinder",
+   "red_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 251,
+  "instruction": "head over to the red box",
+  "target": "red_box",
+  "steps": 27,
+  "objects": [
+   "red_box",
+   "yellow_box",
+   "green_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 252,
+  "instruction": "go to the red ball",
+  "target": "red_ball",
+  "steps": 89,
+  "objects": [
+   "red_ball",
+   "blue_box",
+   "yellow_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 253,
+  "instruction": "find the blue box",
+  "target": "blue_box",
+  "steps": 52,
+  "objects": [
+   "blue_box",
+   "blue_cylinder",
+   "red_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 254,
+  "instruction": "move toward the blue box",
+  "target": "blue_box",
+  "steps": 60,
+  "objects": [
+   "blue_box",
+   "blue_cylinder",
+   "red_cylinder",
+   "red_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 255,
+  "instruction": "walk to the red box",
+  "target": "red_box",
+  "steps": 72,
+  "objects": [
+   "red_box",
+   "yellow_box",
+   "blue_ball",
+   "red_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 256,
+  "instruction": "navigate to the yellow ball",
+  "target": "yellow_ball",
+  "steps": 44,
+  "objects": [
+   "yellow_ball",
+   "green_ball",
+   "red_ball",
+   "green_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 257,
+  "instruction": "head over to the blue cylinder",
+  "target": "blue_cylinder",
+  "steps": 36,
+  "objects": [
+   "blue_cylinder",
+   "red_ball",
+   "red_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 258,
+  "instruction": "head over to the green box",
+  "target": "green_box",
+  "steps": 30,
+  "objects": [
+   "green_box",
+   "red_cylinder",
+   "blue_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 259,
+  "instruction": "navigate to the red cylinder",
+  "target": "red_cylinder",
+  "steps": 51,
+  "objects": [
+   "red_cylinder",
+   "red_box",
+   "red_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 260,
+  "instruction": "find the blue cylinder",
+  "target": "blue_cylinder",
+  "steps": 26,
+  "objects": [
+   "blue_cylinder",
+   "blue_box",
+   "green_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 261,
+  "instruction": "go to the green cylinder",
+  "target": "green_cylinder",
+  "steps": 66,
+  "objects": [
+   "green_cylinder",
+   "red_cylinder",
+   "blue_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 262,
+  "instruction": "navigate to the green box",
+  "target": "green_box",
+  "steps": 25,
+  "objects": [
+   "green_box",
+   "blue_box",
+   "blue_ball",
+   "yellow_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 263,
+  "instruction": "move toward the green ball",
+  "target": "green_ball",
+  "steps": 56,
+  "objects": [
+   "green_ball",
+   "green_cylinder",
+   "red_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 264,
+  "instruction": "navigate to the green box",
+  "target": "green_box",
+  "steps": 34,
+  "objects": [
+   "green_box",
+   "red_box",
+   "yellow_box",
+   "green_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 265,
+  "instruction": "go to the green one",
+  "target": "green_cylinder",
+  "steps": 67,
+  "objects": [
+   "green_cylinder",
+   "red_cylinder",
+   "yellow_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 266,
+  "instruction": "find the red one",
+  "target": "red_ball",
+  "steps": 45,
+  "objects": [
+   "red_ball",
+   "green_ball",
+   "green_box",
+   "blue_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 267,
+  "instruction": "move toward the blue box",
+  "target": "blue_box",
+  "steps": 37,
+  "objects": [
+   "blue_box",
+   "green_cylinder",
+   "green_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 268,
+  "instruction": "move toward the blue box",
+  "target": "blue_box",
+  "steps": 41,
+  "objects": [
+   "blue_box",
+   "green_box",
+   "yellow_cylinder",
+   "green_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 269,
+  "instruction": "find the blue cylinder",
+  "target": "blue_cylinder",
+  "steps": 53,
+  "objects": [
+   "blue_cylinder",
+   "red_box",
+   "yellow_ball",
+   "green_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 270,
+  "instruction": "go to the green box",
+  "target": "green_box",
+  "steps": 52,
+  "objects": [
+   "green_box",
+   "red_box",
+   "red_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 271,
+  "instruction": "navigate to the red cylinder",
+  "target": "red_cylinder",
+  "steps": 72,
+  "objects": [
+   "red_cylinder",
+   "green_cylinder",
+   "blue_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 272,
+  "instruction": "walk to the green one",
+  "target": "green_cylinder",
+  "steps": 46,
+  "objects": [
+   "green_cylinder",
+   "red_cylinder",
+   "yellow_ball",
+   "yellow_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 273,
+  "instruction": "navigate to the green ball",
+  "target": "green_ball",
+  "steps": 44,
+  "objects": [
+   "green_ball",
+   "yellow_cylinder",
+   "blue_ball",
+   "blue_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 274,
+  "instruction": "move toward the red cylinder",
+  "target": "red_cylinder",
+  "steps": 50,
+  "objects": [
+   "red_cylinder",
+   "blue_box",
+   "red_box",
+   "blue_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 275,
+  "instruction": "go to the blue box",
+  "target": "blue_box",
+  "steps": 62,
+  "objects": [
+   "blue_box",
+   "red_box",
+   "blue_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 276,
+  "instruction": "walk to the red cylinder",
+  "target": "red_cylinder",
+  "steps": 46,
+  "objects": [
+   "red_cylinder",
+   "yellow_cylinder",
+   "blue_box",
+   "blue_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 277,
+  "instruction": "walk to the red cylinder",
+  "target": "red_cylinder",
+  "steps": 56,
+  "objects": [
+   "red_cylinder",
+   "red_box",
+   "green_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 278,
+  "instruction": "head over to the blue cylinder",
+  "target": "blue_cylinder",
+  "steps": 70,
+  "objects": [
+   "blue_cylinder",
+   "yellow_box",
+   "green_cylinder",
+   "blue_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 279,
+  "instruction": "head over to the red ball",
+  "target": "red_ball",
+  "steps": 52,
+  "objects": [
+   "red_ball",
+   "green_box",
+   "blue_ball",
+   "green_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 280,
+  "instruction": "walk to the green ball",
+  "target": "green_ball",
+  "steps": 47,
+  "objects": [
+   "green_ball",
+   "yellow_box",
+   "red_ball",
+   "red_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 281,
+  "instruction": "head over to the green ball",
+  "target": "green_ball",
+  "steps": 62,
+  "objects": [
+   "green_ball",
+   "red_ball",
+   "green_box",
+   "yellow_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 282,
+  "instruction": "find the red ball",
+  "target": "red_ball",
+  "steps": 56,
+  "objects": [
+   "red_ball",
+   "blue_cylinder",
+   "blue_ball",
+   "green_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 283,
+  "instruction": "move toward the yellow ball",
+  "target": "yellow_ball",
+  "steps": 64,
+  "objects": [
+   "yellow_ball",
+   "green_ball",
+   "yellow_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 284,
+  "instruction": "go to the red cylinder",
+  "target": "red_cylinder",
+  "steps": 56,
+  "objects": [
+   "red_cylinder",
+   "green_cylinder",
+   "blue_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 285,
+  "instruction": "go to the green box",
+  "target": "green_box",
+  "steps": 36,
+  "objects": [
+   "green_box",
+   "green_cylinder",
+   "red_box",
+   "red_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 286,
+  "instruction": "find the red box",
+  "target": "red_box",
+  "steps": 68,
+  "objects": [
+   "red_box",
+   "yellow_box",
+   "red_ball",
+   "yellow_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 287,
+  "instruction": "head over to the yellow ball",
+  "target": "yellow_ball",
+  "steps": 23,
+  "objects": [
+   "yellow_ball",
+   "yellow_cylinder",
+   "blue_box",
+   "green_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 288,
+  "instruction": "find the green cylinder",
+  "target": "green_cylinder",
+  "steps": 39,
+  "objects": [
+   "green_cylinder",
+   "blue_cylinder",
+   "yellow_cylinder",
+   "red_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 289,
+  "instruction": "walk to the red cylinder",
+  "target": "red_cylinder",
+  "steps": 65,
+  "objects": [
+   "red_cylinder",
+   "green_box",
+   "yellow_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 290,
+  "instruction": "head over to the red ball",
+  "target": "red_ball",
+  "steps": 70,
+  "objects": [
+   "red_ball",
+   "yellow_cylinder",
+   "blue_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 291,
+  "instruction": "walk to the red box",
+  "target": "red_box",
+  "steps": 68,
+  "objects": [
+   "red_box",
+   "blue_ball",
+   "red_ball",
+   "yellow_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 292,
+  "instruction": "find the yellow box",
+  "target": "yellow_box",
+  "steps": 62,
+  "objects": [
+   "yellow_box",
+   "red_cylinder",
+   "blue_box",
+   "yellow_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 293,
+  "instruction": "go to the blue box",
+  "target": "blue_box",
+  "steps": 66,
+  "objects": [
+   "blue_box",
+   "blue_ball",
+   "yellow_box",
+   "yellow_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 294,
+  "instruction": "go to the red cylinder",
+  "target": "red_cylinder",
+  "steps": 70,
+  "objects": [
+   "red_cylinder",
+   "blue_box",
+   "blue_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 295,
+  "instruction": "head over to the blue cylinder",
+  "target": "blue_cylinder",
+  "steps": 76,
+  "objects": [
+   "blue_cylinder",
+   "blue_box",
+   "red_ball",
+   "blue_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 296,
+  "instruction": "go to the yellow box",
+  "target": "yellow_box",
+  "steps": 34,
+  "objects": [
+   "yellow_box",
+   "red_box",
+   "yellow_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 297,
+  "instruction": "walk to the cylinder",
+  "target": "red_cylinder",
+  "steps": 68,
+  "objects": [
+   "red_cylinder",
+   "yellow_box",
+   "green_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 298,
+  "instruction": "go to the yellow ball",
+  "target": "yellow_ball",
+  "steps": 58,
+  "objects": [
+   "yellow_ball",
+   "green_ball",
+   "yellow_cylinder",
+   "red_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 299,
+  "instruction": "move toward the red ball",
+  "target": "red_ball",
+  "steps": 38,
+  "objects": [
+   "red_ball",
+   "blue_cylinder",
+   "yellow_box",
+   "yellow_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 300,
+  "instruction": "go to the yellow box",
+  "target": "yellow_box",
+  "steps": 32,
+  "objects": [
+   "yellow_box",
+   "red_box",
+   "yellow_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 301,
+  "instruction": "navigate to the yellow box",
+  "target": "yellow_box",
+  "steps": 73,
+  "objects": [
+   "yellow_box",
+   "green_cylinder",
+   "red_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 302,
+  "instruction": "go to the green cylinder",
+  "target": "green_cylinder",
+  "steps": 35,
+  "objects": [
+   "green_cylinder",
+   "yellow_cylinder",
+   "blue_cylinder",
+   "green_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 303,
+  "instruction": "head over to the green box",
+  "target": "green_box",
+  "steps": 78,
+  "objects": [
+   "green_box",
+   "yellow_cylinder",
+   "green_cylinder",
+   "red_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 304,
+  "instruction": "find the blue box",
+  "target": "blue_box",
+  "steps": 66,
+  "objects": [
+   "blue_box",
+   "blue_ball",
+   "red_box",
+   "yellow_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 305,
+  "instruction": "go to the red cylinder",
+  "target": "red_cylinder",
+  "steps": 66,
+  "objects": [
+   "red_cylinder",
+   "red_ball",
+   "green_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 306,
+  "instruction": "navigate to the yellow ball",
+  "target": "yellow_ball",
+  "steps": 67,
+  "objects": [
+   "yellow_ball",
+   "blue_ball",
+   "yellow_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 307,
+  "instruction": "walk to the blue cylinder",
+  "target": "blue_cylinder",
+  "steps": 53,
+  "objects": [
+   "blue_cylinder",
+   "blue_ball",
+   "red_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 308,
+  "instruction": "move toward the green box",
+  "target": "green_box",
+  "steps": 40,
+  "objects": [
+   "green_box",
+   "green_ball",
+   "red_box"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 309,
+  "instruction": "go to the red cylinder",
+  "target": "red_cylinder",
+  "steps": 71,
+  "objects": [
+   "red_cylinder",
+   "blue_ball",
+   "blue_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 310,
+  "instruction": "walk to the red ball",
+  "target": "red_ball",
+  "steps": 48,
+  "objects": [
+   "red_ball",
+   "green_box",
+   "blue_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 311,
+  "instruction": "find the blue cylinder",
+  "target": "blue_cylinder",
+  "steps": 80,
+  "objects": [
+   "blue_cylinder",
+   "red_cylinder",
+   "green_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 312,
+  "instruction": "move toward the red box",
+  "target": "red_box",
+  "steps": 73,
+  "objects": [
+   "red_box",
+   "blue_box",
+   "red_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 313,
+  "instruction": "navigate to the red cylinder",
+  "target": "red_cylinder",
+  "steps": 58,
+  "objects": [
+   "red_cylinder",
+   "yellow_cylinder",
+   "red_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 314,
+  "instruction": "find the green cylinder",
+  "target": "green_cylinder",
+  "steps": 46,
+  "objects": [
+   "green_cylinder",
+   "yellow_ball",
+   "green_ball"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 315,
+  "instruction": "head over to the red cylinder",
+  "target": "red_cylinder",
+  "steps": 60,
+  "objects": [
+   "red_cylinder",
+   "red_ball",
+   "yellow_box",
+   "yellow_cylinder"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 316,
+  "instruction": "navigate to the blue cylinder",
+  "target": "blue_cylinder",
+  "steps": 86,
+  "objects": [
+   "blue_cylinder",
+   "green_cylinder",
+   "yellow_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 317,
+  "instruction": "head over to the red one",
+  "target": "red_box",
+  "steps": 37,
+  "objects": [
+   "red_box",
+   "yellow_box",
+   "blue_box",
+   "blue_ball"
+  ],
+  "noise": 0.3,
+  "success": true
+ },
+ {
+  "episode": 318,
+  "instruction": "walk to the red one",
+  "target": "red_ball",
+  "steps": 50,
+  "objects": [
+   "red_ball",
+   "yellow_ball",
+   "blue_box",
+   "green_cylinder"
+  ],
+  "noise": 0.0,
+  "success": true
+ },
+ {
+  "episode": 319,
+  "instruction": "navigate to the blue box",
+  "target": "blue_box",
+  "steps": 49,
+  "objects": [
+   "blue_box",
+   "red_box",
+   "green_box",
+   "yellow_box"
+  ],
+  "noise": 0.3,
+  "success": true
+ }
+]
