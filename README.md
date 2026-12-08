@@ -4,7 +4,9 @@ ENG 6010 AI in Robotics, Final Exam, **Question 2 (Dog VLA Model Training)**.
 
 > "walk to the red ball" -> front camera + instruction -> **VLA** -> `SportClient.Move(vx, vy, wz)`
 
-**Video (simulation + real dog):** Simulation: https://youtu.be/i0sLwpikEYw | Real dog: (to be added)
+**Video (simulation + real dog):** Simulation, 5 random test episodes: https://youtu.be/i0sLwpikEYw  
+Simulation, selected successes: https://youtu.be/U6cBr07l9Yk  
+Real dog: (to be added)
 **Report:** [`docs/Go2_VLA_Language_Navigation_Report.docx`](docs/Go2_VLA_Language_Navigation_Report.docx)
 **Clips in the repo:** [`docs/videos/sim_demo.mp4`](docs/videos/sim_demo.mp4) (5 random test episodes), [`docs/videos/sim_successes.mp4`](docs/videos/sim_successes.mp4) (selected successes), [`docs/videos/real_vla_overlay.mp4`](docs/videos/real_vla_overlay.mp4) (real Go2 camera, VLA vs. human driver)
 
