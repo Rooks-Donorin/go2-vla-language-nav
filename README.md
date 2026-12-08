@@ -6,7 +6,7 @@ ENG 6010 AI in Robotics, Final Exam, **Question 2 (Dog VLA Model Training)**.
 
 **Video (simulation + real dog):** YOUTUBE_LINK_PLACEHOLDER
 **Report:** [`docs/Go2_VLA_Language_Navigation_Report.docx`](docs/Go2_VLA_Language_Navigation_Report.docx)
-**Sim clip in the repo:** [`docs/videos/sim_demo.mp4`](docs/videos/sim_demo.mp4)
+**Clips in the repo:** [`docs/videos/sim_demo.mp4`](docs/videos/sim_demo.mp4) (5 random test episodes), [`docs/videos/sim_successes.mp4`](docs/videos/sim_successes.mp4) (selected successes), [`docs/videos/real_vla_overlay.mp4`](docs/videos/real_vla_overlay.mp4) (real Go2 camera, VLA vs. human driver)
 
 <!-- RESULTS_TABLE -->
 
@@ -17,6 +17,8 @@ ENG 6010 AI in Robotics, Final Exam, **Question 2 (Dog VLA Model Training)**.
 | VLA (full model) | New rooms, seen targets/phrasings | 60 | 22% | 0.21 |
 | VLA (full model) | Held-out target objects | 30 | 17% | 0.14 |
 | VLA (full model) | Unseen sentence phrasings | 30 | 13% | 0.12 |
+| Ablation: no patch tokens (CLS only) | New rooms, seen targets/phrasings | 30 | 0% | 0.00 |
+| Ablation: no language input | New rooms, seen targets/phrasings | 30 | 17% | 0.15 |
 
 Real dog, 5 held-out episodes, mean absolute error vs. the human driver (normalized commands): Sim only (zero-shot): **0.50**, Sim + real fine-tune: **0.36**.
 
@@ -177,7 +179,15 @@ python real_dog\run_vla.py --iface Ethernet --ckpt runs\vla_real_ft\model.pt --i
 Speeds are halved, the run stops after 25 s, when the model says stop, or on
 Ctrl+C, and `StopMove()` is always called.
 
-## 7. Credits
+## 7. Lessons learned (details in the report)
+
+1. **Copycat problem.** With the previous action as an input, behavior cloning learned to repeat it. At the start of an episode that is "stop", so the dog never moved (0/10). The previous-action input is now off.
+2. **Unlearnable labels.** An expert that turns toward the shorter side, or starts steering before the target is visible, gives labels the camera cannot explain. The regression then averages left and right turns into "no turn", which looks like "stop". The expert now searches left until the target is in view.
+3. **Regression vs. a mode classifier.** A discrete search / approach / stop head commits to one behavior. It raised closed-loop success from 10% to 30% on a 20-episode check.
+4. **Validation loss misled model selection.** The lowest-validation-loss checkpoint (epoch 3) scored 0/30 in closed loop. The last checkpoint is used.
+5. **Check sensor frames against odometry.** `SportModeState.velocity` is already in the body frame on our dog. `real_dog/relabel_real.py` fixed the first recordings.
+
+## 8. Credits
 
 * Unitree Go2 MJCF model: [mujoco_menagerie](https://github.com/google-deepmind/mujoco_menagerie) (BSD-3, Unitree), vendored in `go2vla/assets/`.
 * OpenCLIP ViT-B/32 LAION-400M weights: [mlfoundations/open_clip](https://github.com/mlfoundations/open_clip).

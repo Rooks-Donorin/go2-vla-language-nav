@@ -61,7 +61,7 @@ def compose(follow, cam, heat, instruction, cmd, status, title):
   d.text((20, 62), f'"{instruction}"', font=font(32), fill=(255, 255, 255))
   d.text((840, 96), 'Front camera (VLA input)', font=font(18),
          fill=(200, 200, 200))
-  d.text((840, 366), 'Where CLIP matches the instruction', font=font(18),
+  d.text((840, 366), 'Patch-instruction similarity', font=font(18),
          fill=(200, 200, 200))
   y = 600
   for name, v, vmax in (('vx', cmd[0], C.VX_MAX), ('vy', cmd[1], C.VY_MAX),
@@ -88,22 +88,43 @@ def main():
   p.add_argument('--out', default=str(ROOT / 'docs' / 'videos' /
                                       'sim_demo.mp4'))
   p.add_argument('--clip-weights', default=None)
+  p.add_argument('--successes', type=int, default=0,
+                 help='instead: search seeds and show this many SUCCESSFUL '
+                 'episodes (the title says they are selected)')
   a = p.parse_args()
   policy = VLAPolicy(a.ckpt, ClipBackbone(a.clip_weights))
   out = pathlib.Path(a.out)
   out.parent.mkdir(parents=True, exist_ok=True)
   writer = imageio.get_writer(out, fps=C.CONTROL_HZ * 2, quality=7,
                               macro_block_size=8)
+  seeds = [a.seed + i for i in range(a.episodes)]
+  if a.successes:
+    seeds, k = [], 0
+    while len(seeds) < a.successes and k < 60:
+      env = make_env('seen', a.seed + 100 + k)
+      obs, done = env.reset(), False
+      while not done:
+        act, _ = policy([obs['image']], [obs['instruction']],
+                        [obs['prev_action']])
+        obs, done, info = env.step(act[0])
+      if info['success']:
+        seeds.append(a.seed + 100 + k)
+        print('found success seed', seeds[-1])
+      env.close()
+      k += 1
+    a.split, a.episodes = 'seen', len(seeds)
   splits = [a.split] * a.episodes
   if a.split == 'mixed':
     splits = (['seen'] * (a.episodes - 2) + ['heldout', 'template'])
   wins = 0
   for i, split in enumerate(splits):
-    env = make_env(split, a.seed + i)
+    env = make_env(split, seeds[i])
     obs = env.reset()
     tag = {'seen': 'new room', 'heldout': 'held-out target object',
            'template': 'unseen phrasing'}[split]
     title = f'Go2 VLA (OpenCLIP + action head), episode {i + 1}: {tag}'
+    if a.successes:
+      title = f'Go2 VLA: selected successful episode {i + 1} (new room)'
     done, status = False, 'walking ...'
     while True:
       act, sim = policy([obs['image']], [obs['instruction']],
@@ -119,8 +140,14 @@ def main():
         break
       obs, done, info = env.step(act[0])
       if done:
-        status = ('SUCCESS: stopped at the target' if info['success'] else
-                  f'FAIL (distance {info["dist"]:.2f} m)')
+        if info['success']:
+          status = 'SUCCESS: stopped at the target'
+        elif info['t'] >= C.EPISODE_STEPS:
+          status = f'FAIL: time out ({info["dist"]:.1f} m away)'
+        elif info['closest'] != env.target:
+          status = 'FAIL: stopped nearer another object'
+        else:
+          status = f'FAIL: stopped {info["dist"]:.1f} m away'
     wins += info['success']
     for _ in range(12):
       writer.append_data(frame)

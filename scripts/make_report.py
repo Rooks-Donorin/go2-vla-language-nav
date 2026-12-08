@@ -248,8 +248,8 @@ def build(a):
       'model and trained the head by behavior cloning on a CPU in minutes.')
   if main_seen:
     summary += (
-        f' In closed-loop tests in rooms it had never seen, the VLA reached '
-        f'and stopped at the instructed object in '
+        f' In closed-loop tests in rooms it had never seen, the VLA '
+        f'reached and stopped within 1 m of the instructed object in '
         f'{pct(main_seen["success"])} of {main_seen["episodes"]} episodes.')
     ho = ev.get(('vla_main', 'heldout'))
     tp = ev.get(('vla_main', 'template'))
@@ -258,11 +258,13 @@ def build(a):
                   'that were never targets in training, and '
                   f'{pct(tp["success"])} with sentence phrasings it had '
                   'never seen.')
-    nt = ev.get(('ablation_no_text', 'seen'))
-    if nt:
-      summary += (f' Without the language input the same network only '
-                  f'succeeds {pct(nt["success"])} of the time, which shows '
-                  'that the policy really uses the instruction.')
+    co = ev.get(('ablation_cls_only', 'seen'))
+    if co:
+      summary += (' The ablations show that spatial patch features are '
+                  f'essential (CLS-only: {pct(co["success"])}). The absolute '
+                  'success rate is modest: the frozen 7x7-patch CLIP '
+                  'features struggle to tell same-colored objects apart at '
+                  'a distance, which Section 7 analyses.')
   if rs:
     summary += (f' On the real dog we recorded {rs["episodes"]} '
                 'teleoperated episodes with the front camera and used them '
@@ -339,8 +341,9 @@ def build(a):
        'spatial layout. This is what tells the dog whether the ball is on '
        'the left or the right.'),
       ('Language grounding: ', 'the cosine similarity between each patch '
-       'and the instruction embedding forms a 7x7 heat map of where the '
-       'instructed object probably is (see the grounding figure in Section 7.2). The patch tokens are also '
+       'and the instruction embedding forms a 7x7 map that is given to the '
+       'transformer as an extra feature (Section 7.2 shows how well it '
+       'localizes). The patch tokens are also '
        'FiLM-modulated (scaled and shifted) by the instruction.'),
       ('Fusion: ', 'a 2-layer transformer encoder (d=128, 4 heads) attends '
        'over a learned [ACT] token, CLS, the instruction, and the 49 '
@@ -499,19 +502,40 @@ def build(a):
       ('ablation_cls_only', 'seen'))
   if main_seen and nt and co:
     r.bullets([
-        ('Language matters: ', f'without the instruction, success drops from '
-         f'{pct(main_seen["success"])} to {pct(nt["success"])}. The '
-         'network can still walk to an object, but it has to guess which '
-         'one. With 3-4 objects in a room, chance is roughly 25-33%.'),
-        ('Spatial grounding matters: ', 'using only the global CLS vector '
-         f'gives {pct(co["success"])}. The patch tokens and the '
-         'patch-instruction similarity map tell the policy where the object '
-         'is in the image, and it needs that to steer.'),
+        ('Spatial grounding is essential: ', 'using only the global CLS '
+         f'vector gives {pct(co["success"])} success with '
+         f'{pct(co["timeout"])} timeouts. Without the patch tokens and the '
+         'patch-instruction similarity map, the policy cannot tell where '
+         'the object is in the image, so it keeps turning and never '
+         'commits.'),
+        ('Language helps, but the effect is small at this scale: ',
+         f'without the instruction, success is {pct(nt["success"])} vs. '
+         f'{pct(main_seen["success"])} with it, and the wrong-object rate '
+         f'rises from {pct(main_seen["wrong_object"])} to '
+         f'{pct(nt["wrong_object"])}. The 95% confidence intervals overlap '
+         f'(+/- {100 * main_seen["success_ci95"]:.0f} and '
+         f'+/- {100 * nt["success_ci95"]:.0f} points), so with 30-60 test '
+         'episodes this difference is suggestive, not significant. A blind '
+         'policy that walks to the nearest object still succeeds about '
+         '1 time in 3-4 when it happens to pick the right one.'),
+        ('Where the full model fails: ', 'most failures are timeouts '
+         f'({pct(main_seen["timeout"])} of episodes) during the left-turn '
+         'search, or stopping 1.5-3 m short when a distractor of the same '
+         'color fills the view. CLIP ViT-B/32 sees the scene as only 7x7 '
+         'patches of 32x32 pixels, so a ball and a box of the same color '
+         'are hard to tell apart at a distance.'),
     ])
   r.figure('grounding.png', 'The same camera image with two different '
-           'instructions. The heat map is the similarity between each image '
-           'patch and the instruction inside the VLA. It moves to the '
-           'object that was named.', width=5.8)
+           'instructions. The overlay is the similarity between each image '
+           'patch and the instruction (bright = high).', width=5.8)
+  r.p('An honest negative result: the raw patch-instruction similarity map '
+      'is noisy and does not cleanly light up the named object. The '
+      'final-layer patch tokens of a CLIP ViT are known to be poorly '
+      'localized. MaskCLIP fixes this by reading the value embeddings of '
+      'the last attention layer instead, and that is the first change we '
+      'would make. The trained transformer still gets the patch tokens '
+      'themselves, and the CLS-only ablation shows that it extracts useful '
+      'spatial information from them that the global vector lacks.')
   r.h2('7.3 Real dog')
   if real:
     rows = [[k, f'{v["mae"]:.3f}'] + [f'{x:.3f}' for x in v['mae_per_dim']]
@@ -560,6 +584,11 @@ def build(a):
       'is where most of the time goes. A short memory of past frames, with '
       'safeguards against the copycat problem, would let it remember where '
       'it last saw the object and turn the shorter way.',
+      'Absolute success in simulation is modest (about 1 in 5). The main '
+      'causes are the coarse 7x7 patch grid of ViT-B/32 and only 320 '
+      'demonstrations: the head overfits after a few epochs. More data, '
+      'MaskCLIP-style dense features, or a higher-resolution backbone '
+      '(ViT-B/16, SigLIP) are the next steps.',
       'CLIP is frozen. With a GPU, the last vision blocks could be '
       'fine-tuned with LoRA, or the backbone swapped for SigLIP, to sharpen '
       'the grounding.',
