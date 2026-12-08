@@ -1,0 +1,12 @@
+# Full pipeline (simulation, CLIP features, training, evaluation, report).
+# Works on Linux/WSL and on Windows (CPU is enough; a GPU is optional).
+numpy
+mujoco==3.3.7
+torch
+open_clip_torch
+pillow
+opencv-python
+matplotlib
+imageio
+imageio-ffmpeg
+python-docx

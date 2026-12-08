@@ -1,0 +1,13 @@
+# Windows laptop, Python 3.10 (cyclonedds 0.10.2 has Windows wheels only up
+# to 3.10). The Q1 laptop venv already has numpy, cyclonedds, matplotlib,
+# python-docx and the Unitree SDK; for Q2 recording you only need to add
+# pillow and opencv-python.
+numpy==1.26.4
+cyclonedds==0.10.2
+pillow
+opencv-python
+matplotlib
+python-docx
+#   pip install --no-deps git+https://github.com/unitreerobotics/unitree_sdk2_python.git
+# Only for running the VLA on the laptop (run_vla.py, train/eval on CPU):
+#   pip install torch open_clip_torch mujoco==3.3.7

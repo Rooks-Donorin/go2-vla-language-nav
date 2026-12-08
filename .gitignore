@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+cache/
+*.part
+data/real/camera_test.jpg
